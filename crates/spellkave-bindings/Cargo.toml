@@ -1,0 +1,11 @@
+[package]
+name = "spellkave-bindings"
+version = "3.0.0"
+edition = "2024"
+description = "Generated SpacetimeDB client bindings for the Spellkave world module"
+license = "PolyForm-Shield-1.0.0"
+repository = "https://github.com/b4mad-technologies/sk-crates"
+publish = false
+
+[dependencies]
+spacetimedb-sdk = "=2.16.3"

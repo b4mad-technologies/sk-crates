@@ -1,0 +1,10 @@
+[workspace]
+members = [
+    "crates/spellkave-dsl",
+    "crates/spellkave-schema",
+    "crates/spellkave-format",
+    "crates/spellkave-validate",
+    "crates/spellkave-authoring",
+]
+exclude = ["crates/spellkave-bindings"]
+resolver = "2"

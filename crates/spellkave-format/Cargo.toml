@@ -1,0 +1,14 @@
+[package]
+name = "spellkave-format"
+description = "Read and write Spellkave content manifests as TOML"
+version = "3.0.0"
+edition = "2021"
+license = "PolyForm-Shield-1.0.0"
+repository = "https://github.com/b4mad-technologies/sk-crates"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+spellkave-schema = { path = "../spellkave-schema", version = "=3.0.0" }
+toml = "1.1"
