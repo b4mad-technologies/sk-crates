@@ -436,6 +436,10 @@ pub const MF_VAL_DUPLICATE_ROW_ID: &str = "MF-VAL-272";
 
 /// Warns when a row defines an id outside its own bundle namespace.
 /// A local id equals the bundle id or starts with that id followed by `/`.
+/// Capability definitions naming known kernel words (including
+/// `frontier.bind.<role_id>`) are exempt: the kernel owns their ids and
+/// bundles supply their catalog rows. Unknown reserved ids remain subject
+/// to this warning and MF-VAL-405.
 pub const MF_VAL_ID_BUNDLE_NAMESPACE: &str = "MF-VAL-291";
 
 /// Live SRD identity tag the melee/ranged attack archetypes gate on
@@ -4680,6 +4684,7 @@ fn validate_id_bundle_namespace(manifest: &Manifest, diags: &mut Vec<Diagnostic>
         manifest
             .capability_definitions
             .iter()
+            .filter(|r| !crate::frontier_capability::is_known_frontier_capability(&r.capability_id))
             .map(|r| (r.capability_id.clone(), r.bundle_id.clone())),
         "capability_definition",
         "capability_definitions.capability_id",
@@ -5380,6 +5385,84 @@ mod outcome_graph_tests {
 
     // --- MF-VAL-291: id defined outside its own bundle's
     // --- namespace ------------------------------------------------------
+
+    #[test]
+    fn kernel_capability_definitions_in_adventure_bundle_clean_291() {
+        let manifest: Manifest = serde_json::from_value(serde_json::json!({
+            "schema_version": "1.0.0",
+            "capability_definitions": [
+                {"capability_id": "frontier.apply_manifest", "bundle_id": "srd",
+                 "display_name": "Apply manifest", "description": "",
+                 "actor_kind": "entity", "default_visibility": "Public"},
+                {"capability_id": "other/custom", "bundle_id": "srd",
+                 "display_name": "Foreign capability", "description": "",
+                 "actor_kind": "entity", "default_visibility": "Public"}
+            ]
+        }))
+        .unwrap();
+        let diagnostics = diags_for(&manifest);
+        let warnings: Vec<_> = diagnostics
+            .iter()
+            .filter(|d| d.code == MF_VAL_ID_BUNDLE_NAMESPACE)
+            .collect();
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert_eq!(warnings[0].severity, Severity::Warning);
+        assert!(warnings[0].message.contains("other/custom"));
+    }
+
+    #[test]
+    fn capability_namespace_exemption_uses_known_kernel_vocabulary() {
+        use crate::frontier_capability::{
+            FIXED_FRONTIER_CAPABILITIES, MF_VAL_UNKNOWN_FRONTIER_CAPABILITY,
+        };
+
+        let rows: Vec<_> = FIXED_FRONTIER_CAPABILITIES
+            .iter()
+            .copied()
+            .chain([
+                "frontier.bind.dm",
+                "srd/custom",
+                "frontier.unknown",
+                "frontier.bind.",
+            ])
+            .map(|id| {
+                serde_json::json!({
+                    "capability_id": id, "bundle_id": "srd", "display_name": id,
+                    "description": "", "actor_kind": "entity", "default_visibility": "Public"
+                })
+            })
+            .collect();
+        let mut manifest: Manifest = serde_json::from_value(serde_json::json!({
+            "schema_version": "1.0.0", "capability_definitions": rows
+        }))
+        .unwrap();
+        manifest
+            .entities
+            .push(entity_in("frontier.apply_manifest", "srd"));
+        let diagnostics = crate::validate_manifest(&manifest);
+        let warnings: Vec<_> = diagnostics
+            .iter()
+            .filter(|d| d.code == MF_VAL_ID_BUNDLE_NAMESPACE)
+            .collect();
+        assert_eq!(warnings.len(), 3, "{warnings:?}");
+        for id in [
+            "frontier.unknown",
+            "frontier.bind.",
+            "frontier.apply_manifest",
+        ] {
+            assert!(warnings
+                .iter()
+                .any(|d| d.message.contains(&format!("'{id}'"))));
+        }
+        assert_eq!(
+            diagnostics
+                .iter()
+                .filter(|d| d.code == MF_VAL_UNKNOWN_FRONTIER_CAPABILITY
+                    && d.severity == Severity::Fatal)
+                .count(),
+            2
+        );
+    }
 
     fn place_graph(place_graph_id: &str, bundle_id: &str) -> PlaceGraphRow {
         PlaceGraphRow {
