@@ -123,6 +123,7 @@
 //! {{SPAWN_ERROR}}
 //! {{TRACE_BODY_ERROR}}
 //! {{TRACE_LANDING_ERROR}}
+//! {{TRACE_KIND_ERROR}}
 //! {{SPATIAL_POSITION_ERROR}}
 //! {{SESSION_PARTICIPANTS_CODE}}
 //! {{SESSION_GRID_LIMIT_CODE}}
@@ -222,6 +223,8 @@ pub const SPAWN_ERROR: &str = "SPAWN-ERROR-001";
 pub const TRACE_BODY_ERROR: &str = "TRACE-BODY-001";
 /// Client guide: `r_inscribe_trace`, when the location is not an admitted place-node landing.
 pub const TRACE_LANDING_ERROR: &str = "TRACE-LANDING-001";
+/// Client guide: A consequence that inscribes a trace, when the world has no definition of its trace kind.
+pub const TRACE_KIND_ERROR: &str = "TRACE-KIND-001";
 /// Client guide: `r_actor_wake_up`, when the body has no stored position.
 pub const SPATIAL_POSITION_ERROR: &str = "SPATIAL-POSITION-001";
 /// Client guide: Session enrolment, when the session definition’s participants predicate does not admit a candidate body.
@@ -300,6 +303,7 @@ pub const WORLD_STABLE_REFUSAL_CODES: &[&str] = &[
     SPAWN_ERROR,
     TRACE_BODY_ERROR,
     TRACE_LANDING_ERROR,
+    TRACE_KIND_ERROR,
     SPATIAL_POSITION_ERROR,
     SESSION_PARTICIPANTS_CODE,
     SESSION_GRID_LIMIT_CODE,

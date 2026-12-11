@@ -2111,6 +2111,9 @@ pub struct ConsequenceFrameWriteRow {
     /// `machine_port_ref = "machine_port_key:<entity_key>"` and `slot_id`.
     /// The slot must name an in-scope `out` port on that entity's definition
     /// (MF-VAL-408). Live admission also resolves runtime `machine_port:<id>` refs.
+    /// `Inscribe.kind` must name a row of `trace_kind_definitions`, in the
+    /// manifest or already in the world, or be the reserved word
+    /// `spatial_environment_state` (MF-VAL-417).
     pub frame_write: serde_json::Value,
 }
 

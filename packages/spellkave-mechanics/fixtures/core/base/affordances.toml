@@ -1617,3 +1617,24 @@ manipulation_action_id = "core/mark"
 outcome_bool = true
 outcome_template_id = "core/mark/outcome"
 sense_visibility = "local"
+
+[[trace_kind_definitions]]
+bundle_id = "core"
+description = "residual marks left by physical or narrative impact"
+kind_id = "scrape_marks"
+location_kinds = "place_node,place_edge"
+schema_json = ""
+
+[[trace_kind_definitions]]
+bundle_id = "core"
+description = "runtime memory that an actor handled an item at a place"
+kind_id = "handled_item"
+location_kinds = "place_node"
+schema_json = '{"action":"string"}'
+
+[[trace_kind_definitions]]
+bundle_id = "core"
+description = "light left by a lit torch"
+kind_id = "core/light"
+location_kinds = "place_node"
+schema_json = ""

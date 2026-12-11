@@ -58,6 +58,7 @@
 //!    → `MF-VAL-226`, **Fatal**.
 
 pub mod condition_extents;
+mod inscribed_trace_kinds;
 pub(crate) mod party_extents;
 pub mod place_seals;
 pub mod privileged_namespace;
@@ -165,6 +166,11 @@ pub const MF_VAL_FRAME_WRITE_RESOURCE_REF: &str = "MF-VAL-217";
 /// fail-closed guard is `r_apply_consequence::modify_channel::prevalidate`);
 /// this lint catches the modder-typo before apply. → **Fatal**.
 pub const MF_VAL_FRAME_WRITE_CHANNEL_REF: &str = "MF-VAL-312";
+/// An `Inscribe` frame write names a trace kind that has no
+/// `trace_kind_definitions` row, in the manifest or in the live world. The
+/// reserved kind `spatial_environment_state` needs none. Without a definition
+/// the consequence is refused when a player triggers it. → **Fatal**.
+pub const MF_VAL_FRAME_WRITE_TRACE_KIND_REF: &str = "MF-VAL-417";
 
 /// `consequence_frame_writes`
 /// storage key is `(template_id, ordinal)` and the server replaces
@@ -507,6 +513,9 @@ pub struct LiveVocabulary {
     /// full-row reconstruction: nothing here re-validates the referenced
     /// action's own content, only that it exists.
     pub actions: BTreeMap<String, String>,
+    /// `trace_kind_definitions.kind_id` → `bundle_id`, already-published.
+    /// Resolves `Inscribe.kind`; existence only, no dependency scope.
+    pub trace_kinds: BTreeMap<String, String>,
     /// Fixed OpenSession.session_def_id → owning authored bundle.
     pub session_definitions: BTreeMap<String, String>,
     /// Surviving registered action-economy IDs and their owning bundles.
@@ -693,6 +702,11 @@ impl LiveVocabulary {
             live.session_definitions
                 .insert(row.session_def_id.clone(), row.bundle_id.clone());
         }
+        for row in &manifest.trace_kind_definitions {
+            live.trace_kinds
+                .entry(row.kind_id.clone())
+                .or_insert_with(|| row.bundle_id.clone());
+        }
         for row in &manifest.action_definitions {
             live.actions
                 .entry(row.action_id.clone())
@@ -816,6 +830,7 @@ pub fn validate_cross_row_refs_for_apply(
     validate_actor_equipment_slot_compatibility(manifest, diags);
     validate_modifier_target_refs(manifest, &index, diags);
     validate_frame_write_refs(manifest, &index, &macros, live.is_some(), diags);
+    inscribed_trace_kinds::validate(manifest, applying_manifest, &index, live, diags);
     validate_frame_write_ordinal_uniqueness(manifest, diags);
     validate_self_reaction_resource_refs(manifest, &index, diags);
     validate_prompt_response_action_refs(manifest, &index, diags);
