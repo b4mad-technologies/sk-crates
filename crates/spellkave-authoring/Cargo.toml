@@ -1,7 +1,7 @@
 [package]
 name = "spellkave-authoring"
 description = "Compose, patch and compare Spellkave content manifests"
-version = "3.1.1"
+version = "3.1.2"
 edition = "2021"
 license = "PolyForm-Shield-1.0.0"
 repository = "https://github.com/b4mad-technologies/sk-crates"
@@ -16,6 +16,6 @@ publish = false
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-spellkave-format = { path = "../spellkave-format", version = "=3.1.1" }
-spellkave-schema = { path = "../spellkave-schema", version = "=3.1.1" }
-spellkave-validate = { path = "../spellkave-validate", version = "=3.1.1" }
+spellkave-format = { path = "../spellkave-format", version = "=3.1.2" }
+spellkave-schema = { path = "../spellkave-schema", version = "=3.1.2" }
+spellkave-validate = { path = "../spellkave-validate", version = "=3.1.2" }

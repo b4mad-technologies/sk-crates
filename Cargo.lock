@@ -317,7 +317,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-authoring"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-dsl"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -337,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-format"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-schema"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "schemars",
  "semver",
@@ -360,7 +360,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-validate"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "h3o",
  "serde",
