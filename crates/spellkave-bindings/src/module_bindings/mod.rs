@@ -334,11 +334,17 @@ pub mod grant_inventory_table;
 pub mod grant_inventory_type;
 pub mod grant_snapshot_type;
 pub mod hand_over_context_type;
+pub mod hosted_service_identity_table;
+pub mod hosted_service_identity_type;
 pub mod id_allocation_counter_table;
 pub mod id_allocation_counter_type;
 pub mod identity_gate_reject_table;
 pub mod identity_gate_reject_type;
 pub mod identity_provenance_type;
+pub mod identity_role_connection_table;
+pub mod identity_role_connection_type;
+pub mod identity_role_rule_table;
+pub mod identity_role_rule_type;
 pub mod intent_snapshot_type;
 pub mod interrupted_action_credit_table;
 pub mod interrupted_action_credit_type;
@@ -530,6 +536,7 @@ pub mod prompt_occurrence_type;
 pub mod public_metadata_attachment_table;
 pub mod public_reference_metadata_table;
 pub mod r_actor_wake_up_reducer;
+pub mod r_admit_hosted_service_identity_reducer;
 pub mod r_advance_turn_reducer;
 pub mod r_advance_turns_reducer;
 pub mod r_apply_bundle_reducer;
@@ -541,6 +548,9 @@ pub mod r_backfill_driver_control_reducer;
 pub mod r_bind_actor_identity_reducer;
 pub mod r_claim_actor_reducer;
 pub mod r_classify_independent_autonomy_job_reducer;
+pub mod r_clear_identity_role_connections_for_reducer;
+pub mod r_clear_identity_role_connections_reducer;
+pub mod r_enable_hosted_identity_reducer;
 pub mod r_export_manifest_reducer;
 pub mod r_inscribe_trace_reducer;
 pub mod r_manipulate_reducer;
@@ -554,12 +564,15 @@ pub mod r_recover_npc_control_reducer;
 pub mod r_release_actor_reducer;
 pub mod r_release_claim_reducer;
 pub mod r_release_driver_reducer;
+pub mod r_remove_hosted_service_identity_reducer;
+pub mod r_remove_identity_role_rule_reducer;
 pub mod r_return_npc_control_reducer;
 pub mod r_revoke_seat_reducer;
 pub mod r_sense_reducer;
 pub mod r_session_close_reducer;
 pub mod r_session_move_reducer;
 pub mod r_session_open_reducer;
+pub mod r_set_identity_role_rule_reducer;
 pub mod r_take_npc_control_reducer;
 pub mod r_trust_identity_audience_reducer;
 pub mod r_trust_identity_issuer_reducer;
@@ -672,6 +685,8 @@ pub mod visibility_class_type;
 pub mod visible_pending_manifest_apply_type;
 pub mod world_event_table;
 pub mod world_event_type;
+pub mod world_identity_policy_table;
+pub mod world_identity_policy_type;
 pub mod world_tick_timer_table;
 pub mod world_tick_timer_type;
 pub mod world_time_table;
@@ -1005,11 +1020,17 @@ pub use grant_inventory_table::*;
 pub use grant_inventory_type::GrantInventory;
 pub use grant_snapshot_type::GrantSnapshot;
 pub use hand_over_context_type::HandOverContext;
+pub use hosted_service_identity_table::*;
+pub use hosted_service_identity_type::HostedServiceIdentity;
 pub use id_allocation_counter_table::*;
 pub use id_allocation_counter_type::IdAllocationCounter;
 pub use identity_gate_reject_table::*;
 pub use identity_gate_reject_type::IdentityGateReject;
 pub use identity_provenance_type::IdentityProvenance;
+pub use identity_role_connection_table::*;
+pub use identity_role_connection_type::IdentityRoleConnection;
+pub use identity_role_rule_table::*;
+pub use identity_role_rule_type::IdentityRoleRule;
 pub use intent_snapshot_type::IntentSnapshot;
 pub use interrupted_action_credit_table::*;
 pub use interrupted_action_credit_type::InterruptedActionCredit;
@@ -1201,6 +1222,7 @@ pub use prompt_occurrence_type::PromptOccurrence;
 pub use public_metadata_attachment_table::*;
 pub use public_reference_metadata_table::*;
 pub use r_actor_wake_up_reducer::r_actor_wake_up;
+pub use r_admit_hosted_service_identity_reducer::r_admit_hosted_service_identity;
 pub use r_advance_turn_reducer::r_advance_turn;
 pub use r_advance_turns_reducer::r_advance_turns;
 pub use r_apply_bundle_reducer::r_apply_bundle;
@@ -1212,6 +1234,9 @@ pub use r_backfill_driver_control_reducer::r_backfill_driver_control;
 pub use r_bind_actor_identity_reducer::r_bind_actor_identity;
 pub use r_claim_actor_reducer::r_claim_actor;
 pub use r_classify_independent_autonomy_job_reducer::r_classify_independent_autonomy_job;
+pub use r_clear_identity_role_connections_for_reducer::r_clear_identity_role_connections_for;
+pub use r_clear_identity_role_connections_reducer::r_clear_identity_role_connections;
+pub use r_enable_hosted_identity_reducer::r_enable_hosted_identity;
 pub use r_export_manifest_reducer::r_export_manifest;
 pub use r_inscribe_trace_reducer::r_inscribe_trace;
 pub use r_manipulate_reducer::r_manipulate;
@@ -1225,12 +1250,15 @@ pub use r_recover_npc_control_reducer::r_recover_npc_control;
 pub use r_release_actor_reducer::r_release_actor;
 pub use r_release_claim_reducer::r_release_claim;
 pub use r_release_driver_reducer::r_release_driver;
+pub use r_remove_hosted_service_identity_reducer::r_remove_hosted_service_identity;
+pub use r_remove_identity_role_rule_reducer::r_remove_identity_role_rule;
 pub use r_return_npc_control_reducer::r_return_npc_control;
 pub use r_revoke_seat_reducer::r_revoke_seat;
 pub use r_sense_reducer::r_sense;
 pub use r_session_close_reducer::r_session_close;
 pub use r_session_move_reducer::r_session_move;
 pub use r_session_open_reducer::r_session_open;
+pub use r_set_identity_role_rule_reducer::r_set_identity_role_rule;
 pub use r_take_npc_control_reducer::r_take_npc_control;
 pub use r_trust_identity_audience_reducer::r_trust_identity_audience;
 pub use r_trust_identity_issuer_reducer::r_trust_identity_issuer;
@@ -1343,6 +1371,8 @@ pub use visibility_class_type::VisibilityClass;
 pub use visible_pending_manifest_apply_type::VisiblePendingManifestApply;
 pub use world_event_table::*;
 pub use world_event_type::WorldEvent;
+pub use world_identity_policy_table::*;
+pub use world_identity_policy_type::WorldIdentityPolicy;
 pub use world_tick_timer_table::*;
 pub use world_tick_timer_type::WorldTickTimer;
 pub use world_time_table::*;
@@ -1657,6 +1687,10 @@ pub enum Reducer {
         actor_id: u64,
         driver_token: Option<DriverToken>,
     },
+    RAdmitHostedServiceIdentity {
+        identity: __sdk::Identity,
+        description: String,
+    },
     RAdvanceTurn {
         session_id: u64,
         driver_token: Option<DriverToken>,
@@ -1712,6 +1746,11 @@ pub enum Reducer {
         world_instance_id: String,
         reason: String,
     },
+    RClearIdentityRoleConnections,
+    RClearIdentityRoleConnectionsFor {
+        identity: __sdk::Identity,
+    },
+    REnableHostedIdentity,
     RExportManifest {
         bundle_id: String,
     },
@@ -1777,6 +1816,12 @@ pub enum Reducer {
         presence_actor_id: u64,
         actor_id: u64,
     },
+    RRemoveHostedServiceIdentity {
+        identity: __sdk::Identity,
+    },
+    RRemoveIdentityRoleRule {
+        rule_id: String,
+    },
     RReturnNpcControl {
         actor_id: u64,
         expected_generation: u64,
@@ -1810,6 +1855,15 @@ pub enum Reducer {
         participants: Vec<u64>,
         grid_extent_json: String,
         driver_tokens: Vec<DriverToken>,
+    },
+    RSetIdentityRoleRule {
+        rule_id: String,
+        issuer: String,
+        organization_id: String,
+        claim_role: String,
+        role_id: String,
+        extent_kind_ref: String,
+        extent_ref: String,
     },
     RTakeNpcControl {
         presence_actor_id: u64,
@@ -1983,6 +2037,7 @@ impl __sdk::Reducer for Reducer {
             Reducer::PauseTick => "pause_tick",
             Reducer::PromptDefinitionCreate { .. } => "prompt_definition_create",
             Reducer::RActorWakeUp { .. } => "r_actor_wake_up",
+            Reducer::RAdmitHostedServiceIdentity { .. } => "r_admit_hosted_service_identity",
             Reducer::RAdvanceTurn { .. } => "r_advance_turn",
             Reducer::RAdvanceTurns { .. } => "r_advance_turns",
             Reducer::RApplyBundle { .. } => "r_apply_bundle",
@@ -1996,6 +2051,11 @@ impl __sdk::Reducer for Reducer {
             Reducer::RClassifyIndependentAutonomyJob { .. } => {
                 "r_classify_independent_autonomy_job"
             }
+            Reducer::RClearIdentityRoleConnections => "r_clear_identity_role_connections",
+            Reducer::RClearIdentityRoleConnectionsFor { .. } => {
+                "r_clear_identity_role_connections_for"
+            }
+            Reducer::REnableHostedIdentity => "r_enable_hosted_identity",
             Reducer::RExportManifest { .. } => "r_export_manifest",
             Reducer::RInscribeTrace { .. } => "r_inscribe_trace",
             Reducer::RManipulate { .. } => "r_manipulate",
@@ -2009,12 +2069,15 @@ impl __sdk::Reducer for Reducer {
             Reducer::RReleaseActor { .. } => "r_release_actor",
             Reducer::RReleaseClaim { .. } => "r_release_claim",
             Reducer::RReleaseDriver { .. } => "r_release_driver",
+            Reducer::RRemoveHostedServiceIdentity { .. } => "r_remove_hosted_service_identity",
+            Reducer::RRemoveIdentityRoleRule { .. } => "r_remove_identity_role_rule",
             Reducer::RReturnNpcControl { .. } => "r_return_npc_control",
             Reducer::RRevokeSeat { .. } => "r_revoke_seat",
             Reducer::RSense { .. } => "r_sense",
             Reducer::RSessionClose { .. } => "r_session_close",
             Reducer::RSessionMove { .. } => "r_session_move",
             Reducer::RSessionOpen { .. } => "r_session_open",
+            Reducer::RSetIdentityRoleRule { .. } => "r_set_identity_role_rule",
             Reducer::RTakeNpcControl { .. } => "r_take_npc_control",
             Reducer::RTrustIdentityAudience { .. } => "r_trust_identity_audience",
             Reducer::RTrustIdentityIssuer { .. } => "r_trust_identity_issuer",
@@ -2608,6 +2671,13 @@ Reducer::PromptDefinitionCreate{
                 actor_id: actor_id.clone(),
                 driver_token: driver_token.clone(),
 }),
+            Reducer::RAdmitHostedServiceIdentity{
+                identity,
+                description,
+}             => __sats::bsatn::to_vec(&r_admit_hosted_service_identity_reducer::RAdmitHostedServiceIdentityArgs {
+                identity: identity.clone(),
+                description: description.clone(),
+}),
             Reducer::RAdvanceTurn{
                 session_id,
                 driver_token,
@@ -2707,7 +2777,16 @@ Reducer::PromptDefinitionCreate{
                 world_instance_id: world_instance_id.clone(),
                 reason: reason.clone(),
 }),
-            Reducer::RExportManifest{
+            Reducer::RClearIdentityRoleConnections => __sats::bsatn::to_vec(&r_clear_identity_role_connections_reducer::RClearIdentityRoleConnectionsArgs {
+                }),
+Reducer::RClearIdentityRoleConnectionsFor{
+                identity,
+}             => __sats::bsatn::to_vec(&r_clear_identity_role_connections_for_reducer::RClearIdentityRoleConnectionsForArgs {
+                identity: identity.clone(),
+}),
+            Reducer::REnableHostedIdentity => __sats::bsatn::to_vec(&r_enable_hosted_identity_reducer::REnableHostedIdentityArgs {
+                }),
+Reducer::RExportManifest{
                 bundle_id,
 }             => __sats::bsatn::to_vec(&r_export_manifest_reducer::RExportManifestArgs {
                 bundle_id: bundle_id.clone(),
@@ -2825,6 +2904,16 @@ Reducer::RReassignSeat{
                 presence_actor_id: presence_actor_id.clone(),
                 actor_id: actor_id.clone(),
 }),
+            Reducer::RRemoveHostedServiceIdentity{
+                identity,
+}             => __sats::bsatn::to_vec(&r_remove_hosted_service_identity_reducer::RRemoveHostedServiceIdentityArgs {
+                identity: identity.clone(),
+}),
+            Reducer::RRemoveIdentityRoleRule{
+                rule_id,
+}             => __sats::bsatn::to_vec(&r_remove_identity_role_rule_reducer::RRemoveIdentityRoleRuleArgs {
+                rule_id: rule_id.clone(),
+}),
             Reducer::RReturnNpcControl{
                 actor_id,
                 expected_generation,
@@ -2886,6 +2975,23 @@ Reducer::RReassignSeat{
                 participants: participants.clone(),
                 grid_extent_json: grid_extent_json.clone(),
                 driver_tokens: driver_tokens.clone(),
+}),
+            Reducer::RSetIdentityRoleRule{
+                rule_id,
+                issuer,
+                organization_id,
+                claim_role,
+                role_id,
+                extent_kind_ref,
+                extent_ref,
+}             => __sats::bsatn::to_vec(&r_set_identity_role_rule_reducer::RSetIdentityRoleRuleArgs {
+                rule_id: rule_id.clone(),
+                issuer: issuer.clone(),
+                organization_id: organization_id.clone(),
+                claim_role: claim_role.clone(),
+                role_id: role_id.clone(),
+                extent_kind_ref: extent_kind_ref.clone(),
+                extent_ref: extent_ref.clone(),
 }),
             Reducer::RTakeNpcControl{
                 presence_actor_id,
@@ -3194,8 +3300,11 @@ pub struct DbUpdate {
     event_turn_start: __sdk::TableUpdate<EventTurnStart>,
     extent_kind_definition: __sdk::TableUpdate<ExtentKindDefinition>,
     grant_inventory: __sdk::TableUpdate<GrantInventory>,
+    hosted_service_identity: __sdk::TableUpdate<HostedServiceIdentity>,
     id_allocation_counter: __sdk::TableUpdate<IdAllocationCounter>,
     identity_gate_reject: __sdk::TableUpdate<IdentityGateReject>,
+    identity_role_connection: __sdk::TableUpdate<IdentityRoleConnection>,
+    identity_role_rule: __sdk::TableUpdate<IdentityRoleRule>,
     interrupted_action_credit: __sdk::TableUpdate<InterruptedActionCredit>,
     location_definition: __sdk::TableUpdate<LocationDefinition>,
     machine_production_definition: __sdk::TableUpdate<MachineProductionDefinition>,
@@ -3307,6 +3416,7 @@ pub struct DbUpdate {
     turn_state: __sdk::TableUpdate<TurnState>,
     validation_finding: __sdk::TableUpdate<ValidationFinding>,
     world_event: __sdk::TableUpdate<WorldEvent>,
+    world_identity_policy: __sdk::TableUpdate<WorldIdentityPolicy>,
     world_tick_timer: __sdk::TableUpdate<WorldTickTimer>,
     world_time: __sdk::TableUpdate<WorldTime>,
 }
@@ -3666,12 +3776,21 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(grant_inventory_table::parse_table_update(table_update)?),
+                "hosted_service_identity" => db_update.hosted_service_identity.append(
+                    hosted_service_identity_table::parse_table_update(table_update)?,
+                ),
                 "id_allocation_counter" => db_update.id_allocation_counter.append(
                     id_allocation_counter_table::parse_table_update(table_update)?,
                 ),
                 "identity_gate_reject" => db_update.identity_gate_reject.append(
                     identity_gate_reject_table::parse_table_update(table_update)?,
                 ),
+                "identity_role_connection" => db_update.identity_role_connection.append(
+                    identity_role_connection_table::parse_table_update(table_update)?,
+                ),
+                "identity_role_rule" => db_update
+                    .identity_role_rule
+                    .append(identity_role_rule_table::parse_table_update(table_update)?),
                 "interrupted_action_credit" => db_update.interrupted_action_credit.append(
                     interrupted_action_credit_table::parse_table_update(table_update)?,
                 ),
@@ -4027,6 +4146,9 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
                 "world_event" => db_update
                     .world_event
                     .append(world_event_table::parse_table_update(table_update)?),
+                "world_identity_policy" => db_update.world_identity_policy.append(
+                    world_identity_policy_table::parse_table_update(table_update)?,
+                ),
                 "world_tick_timer" => db_update
                     .world_tick_timer
                     .append(world_tick_timer_table::parse_table_update(table_update)?),
@@ -4590,6 +4712,12 @@ impl __sdk::DbUpdate for DbUpdate {
                 &self.validation_finding,
             )
             .with_updates_by_pk(|row| &row.finding_id);
+        diff.world_identity_policy = cache
+            .apply_diff_to_table::<WorldIdentityPolicy>(
+                "world_identity_policy",
+                &self.world_identity_policy,
+            )
+            .with_updates_by_pk(|row| &row.id);
         diff.world_tick_timer = cache
             .apply_diff_to_table::<WorldTickTimer>("world_tick_timer", &self.world_tick_timer)
             .with_updates_by_pk(|row| &row.scheduled_id);
@@ -4774,6 +4902,21 @@ impl __sdk::DbUpdate for DbUpdate {
         );
         diff.grant_inventory =
             cache.apply_diff_to_table::<GrantInventory>("grant_inventory", &self.grant_inventory);
+        diff.hosted_service_identity = cache
+            .apply_diff_to_table::<HostedServiceIdentity>(
+                "hosted_service_identity",
+                &self.hosted_service_identity,
+            )
+            .with_updates_by_pk(|row| &row.identity);
+        diff.identity_role_connection = cache
+            .apply_diff_to_table::<IdentityRoleConnection>(
+                "identity_role_connection",
+                &self.identity_role_connection,
+            )
+            .with_updates_by_pk(|row| &row.binding_id);
+        diff.identity_role_rule = cache
+            .apply_diff_to_table::<IdentityRoleRule>("identity_role_rule", &self.identity_role_rule)
+            .with_updates_by_pk(|row| &row.rule_id);
         diff.manifest_apply_provenance = cache.apply_diff_to_table::<ManifestApplyProvenance>(
             "manifest_apply_provenance",
             &self.manifest_apply_provenance,
@@ -5293,11 +5436,20 @@ impl __sdk::DbUpdate for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "hosted_service_identity" => db_update
+                    .hosted_service_identity
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "id_allocation_counter" => db_update
                     .id_allocation_counter
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "identity_gate_reject" => db_update
                     .identity_gate_reject
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "identity_role_connection" => db_update
+                    .identity_role_connection
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "identity_role_rule" => db_update
+                    .identity_role_rule
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "interrupted_action_credit" => db_update
                     .interrupted_action_credit
@@ -5631,6 +5783,9 @@ impl __sdk::DbUpdate for DbUpdate {
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "world_event" => db_update
                     .world_event
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "world_identity_policy" => db_update
+                    .world_identity_policy
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "world_tick_timer" => db_update
                     .world_tick_timer
@@ -5960,11 +6115,20 @@ impl __sdk::DbUpdate for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "hosted_service_identity" => db_update
+                    .hosted_service_identity
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "id_allocation_counter" => db_update
                     .id_allocation_counter
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "identity_gate_reject" => db_update
                     .identity_gate_reject
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "identity_role_connection" => db_update
+                    .identity_role_connection
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "identity_role_rule" => db_update
+                    .identity_role_rule
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "interrupted_action_credit" => db_update
                     .interrupted_action_credit
@@ -6299,6 +6463,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "world_event" => db_update
                     .world_event
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "world_identity_policy" => db_update
+                    .world_identity_policy
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "world_tick_timer" => db_update
                     .world_tick_timer
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
@@ -6428,8 +6595,11 @@ pub struct AppliedDiff<'r> {
     event_turn_start: __sdk::TableAppliedDiff<'r, EventTurnStart>,
     extent_kind_definition: __sdk::TableAppliedDiff<'r, ExtentKindDefinition>,
     grant_inventory: __sdk::TableAppliedDiff<'r, GrantInventory>,
+    hosted_service_identity: __sdk::TableAppliedDiff<'r, HostedServiceIdentity>,
     id_allocation_counter: __sdk::TableAppliedDiff<'r, IdAllocationCounter>,
     identity_gate_reject: __sdk::TableAppliedDiff<'r, IdentityGateReject>,
+    identity_role_connection: __sdk::TableAppliedDiff<'r, IdentityRoleConnection>,
+    identity_role_rule: __sdk::TableAppliedDiff<'r, IdentityRoleRule>,
     interrupted_action_credit: __sdk::TableAppliedDiff<'r, InterruptedActionCredit>,
     location_definition: __sdk::TableAppliedDiff<'r, LocationDefinition>,
     machine_production_definition: __sdk::TableAppliedDiff<'r, MachineProductionDefinition>,
@@ -6541,6 +6711,7 @@ pub struct AppliedDiff<'r> {
     turn_state: __sdk::TableAppliedDiff<'r, TurnState>,
     validation_finding: __sdk::TableAppliedDiff<'r, ValidationFinding>,
     world_event: __sdk::TableAppliedDiff<'r, WorldEvent>,
+    world_identity_policy: __sdk::TableAppliedDiff<'r, WorldIdentityPolicy>,
     world_tick_timer: __sdk::TableAppliedDiff<'r, WorldTickTimer>,
     world_time: __sdk::TableAppliedDiff<'r, WorldTime>,
     __unused: std::marker::PhantomData<&'r ()>,
@@ -7039,6 +7210,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.grant_inventory,
             event,
         );
+        callbacks.invoke_table_row_callbacks::<HostedServiceIdentity>(
+            "hosted_service_identity",
+            &self.hosted_service_identity,
+            event,
+        );
         callbacks.invoke_table_row_callbacks::<IdAllocationCounter>(
             "id_allocation_counter",
             &self.id_allocation_counter,
@@ -7047,6 +7223,16 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
         callbacks.invoke_table_row_callbacks::<IdentityGateReject>(
             "identity_gate_reject",
             &self.identity_gate_reject,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<IdentityRoleConnection>(
+            "identity_role_connection",
+            &self.identity_role_connection,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<IdentityRoleRule>(
+            "identity_role_rule",
+            &self.identity_role_rule,
             event,
         );
         callbacks.invoke_table_row_callbacks::<InterruptedActionCredit>(
@@ -7556,6 +7742,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             event,
         );
         callbacks.invoke_table_row_callbacks::<WorldEvent>("world_event", &self.world_event, event);
+        callbacks.invoke_table_row_callbacks::<WorldIdentityPolicy>(
+            "world_identity_policy",
+            &self.world_identity_policy,
+            event,
+        );
         callbacks.invoke_table_row_callbacks::<WorldTickTimer>(
             "world_tick_timer",
             &self.world_tick_timer,
@@ -8325,8 +8516,11 @@ impl __sdk::SpacetimeModule for RemoteModule {
         event_turn_start_table::register_table(client_cache);
         extent_kind_definition_table::register_table(client_cache);
         grant_inventory_table::register_table(client_cache);
+        hosted_service_identity_table::register_table(client_cache);
         id_allocation_counter_table::register_table(client_cache);
         identity_gate_reject_table::register_table(client_cache);
+        identity_role_connection_table::register_table(client_cache);
+        identity_role_rule_table::register_table(client_cache);
         interrupted_action_credit_table::register_table(client_cache);
         location_definition_table::register_table(client_cache);
         machine_production_definition_table::register_table(client_cache);
@@ -8438,6 +8632,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         turn_state_table::register_table(client_cache);
         validation_finding_table::register_table(client_cache);
         world_event_table::register_table(client_cache);
+        world_identity_policy_table::register_table(client_cache);
         world_tick_timer_table::register_table(client_cache);
         world_time_table::register_table(client_cache);
     }
@@ -8545,8 +8740,11 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "event_turn_start",
         "extent_kind_definition",
         "grant_inventory",
+        "hosted_service_identity",
         "id_allocation_counter",
         "identity_gate_reject",
+        "identity_role_connection",
+        "identity_role_rule",
         "interrupted_action_credit",
         "location_definition",
         "machine_production_definition",
@@ -8658,6 +8856,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "turn_state",
         "validation_finding",
         "world_event",
+        "world_identity_policy",
         "world_tick_timer",
         "world_time",
     ];
