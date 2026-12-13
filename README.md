@@ -1,7 +1,7 @@
 # sk-crates
 
 The Rust crates of the Spellkave content language and the generated client
-bindings of the Spellkave world module, release 3.3.2. The Spellkave
+bindings of the Spellkave world module, release 3.3.3. The Spellkave
 server release writes this repository; do not send changes here.
 
 | Crate | What |
@@ -18,15 +18,16 @@ server release writes this repository; do not send changes here.
 Depend on a crate by the tag of its release:
 
 ```toml
-spellkave-validate = { git = "https://github.com/b4mad-technologies/sk-crates", tag = "v3.3.2" }
+spellkave-validate = { git = "https://github.com/b4mad-technologies/sk-crates", tag = "v3.3.3" }
 ```
 
 `packages/spellkave-mechanics/fixtures/core/` holds the core mechanics
 fixtures of the same release.
 
 The `publish-wasm.yml` workflow builds and tests the Wasm npm packages on
-release tags and publishes them with provenance. Manual runs only build,
-test and dry-run npm publication.
+release tags and publishes them with provenance. Manual runs build, test
+and dry-run npm publication. To recover a transient failure, dispatch on the
+release tag with the `publish` input enabled; branch runs never publish.
 
 The crates are licensed under [PolyForm Shield 1.0.0](LICENSE). See
 [NOTICE](NOTICE) for attribution.
