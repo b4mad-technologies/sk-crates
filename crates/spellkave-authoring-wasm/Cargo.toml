@@ -1,0 +1,19 @@
+[package]
+name = "spellkave-authoring-wasm"
+description = "WebAssembly bindings for Spellkave manifest composition, patches and diffs"
+version = "3.3.2"
+edition = "2021"
+license = "PolyForm-Shield-1.0.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = "1"
+spellkave-authoring = { path = "../spellkave-authoring", version = "=3.3.2" }
+spellkave-schema = { path = "../spellkave-schema", version = "=3.3.2" }
+wasm-bindgen = "0.2"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

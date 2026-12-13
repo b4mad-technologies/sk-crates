@@ -5,6 +5,8 @@ members = [
     "crates/spellkave-format",
     "crates/spellkave-validate",
     "crates/spellkave-authoring",
+    "crates/spellkave-validate-wasm",
+    "crates/spellkave-authoring-wasm",
 ]
 exclude = ["crates/spellkave-bindings"]
 resolver = "2"
