@@ -901,8 +901,8 @@ pub struct SpatialRef {
 /// Modders add new anchor-kind vocabulary by writing
 /// `[[anchor_kind_definitions]]` rows in their bundle TOML. The kernel
 /// dispatches by `resolution_shape` (`H3Cell` / `PlaceNode`), not by
-/// `kind_id`. The server seeds core anchor kinds at bootstrap under
-/// `bundle_id="core"`; modders must not re-author those rows.
+/// `kind_id`. An empty world has no anchor-kind rows; bundles must author
+/// the anchor kinds they use.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct AnchorKindDefinitionRow {
@@ -1286,6 +1286,8 @@ pub struct AreaShapeDefinitionRow {
     /// server reads the geometry, never the shape id; the validator refuses
     /// an unknown value (MF-VAL-393).
     pub geometry: String,
+    /// A JSON object mapping parameter names to type hints,
+    /// e.g. `{"radius_m":"f32"}`.
     pub parameter_schema_json: String,
     #[serde(default)]
     pub description: String,
@@ -1730,9 +1732,8 @@ pub struct AffordanceTemplateParticipantRow {
     pub bundle_id: String,
 }
 
-/// Action-economy: a per-turn action budget class. The `core`
-/// bootstrap ships `standard`/`bonus`/`reaction`/`free`; modders may author
-/// their own (e.g. a "swift" channel) with no Rust change.
+/// Action-economy: a per-turn action budget class. No channels are preloaded.
+/// Bundles author the channels they use (e.g. a "swift" channel) with no Rust change.
 /// Mirrors the live `economy_channel_definitions` table.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -1756,8 +1757,9 @@ pub struct EconomyChannelDefinitionRow {
 }
 
 /// Action-economy: how `r_advance_turn` selects the next acting
-/// actor. The `core` bundle supplies `core/turn/round_robin_scheduler`;
-/// exactly one row with `active = true` must exist per world. Mirrors the
+/// actor. No scheduler is preloaded; a bundle must author a scheduler
+/// (e.g. `garden/turn/round_robin_scheduler`). Exactly one row with
+/// `active = true` must exist per world that uses turn scheduling. Mirrors the
 /// live `turn_scheduler` table, including
 /// `order_roll_source` (DSL expression for `RolledOrder` scheduling).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -1902,7 +1904,7 @@ pub struct CombatGridBlueprintRow {
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub description: String,
     /// `distance_metric_definition.metric_id` the minted grid
-    /// measures pairwise node distances under (e.g. `core/metric/chebyshev`
+    /// measures pairwise node distances under (e.g. `garden/metric/chebyshev`
     /// for SRD 5.2's "every square is 5 ft"). Omitted ⇒ Euclidean. An unknown id is a validation error (MF-VAL-332).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub distance_metric_id: Option<String>,
@@ -2374,8 +2376,12 @@ pub struct ConditionDefinitionRow {
     pub condition_definition_id: String,
     pub bundle_id: String,
     pub display_name: String,
+    /// Legacy default, `core/stacking/single`, is an identifier only. No stacking
+    /// discipline row is preloaded; the bundle must author the referenced row.
     #[serde(default = "default_condition_stacking_rule")]
     pub stacking_rule: String,
+    /// Legacy default, `core/remove_policy/independent_lifetime`, is an identifier
+    /// only. No removal policy row is preloaded; the bundle must author the referenced row.
     #[serde(default = "default_condition_remove_time_policy")]
     pub remove_time_policy: String,
     pub gate_predicate_source: String,

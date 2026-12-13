@@ -763,13 +763,13 @@ pub fn dsl_reference() -> DslReference {
                         "subject",
                         "actor|target|session|world|`bindings.<name>` (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`); `$event.detail.<int field>`",
                     ),
-                    dsl_arg("field_id", "authored or core field id"),
+                    dsl_arg("field_id", "authored field id"),
                 ],
                 vec![
                     "Reads an integer fact supplied by the caller: `<subject>.stat('id')`, `bindings.<name>.<field>`, a bare binding name, or an int-typed `$event.detail.<field>`.",
                     "`location` is not a number-read subject — `location.stat(...)` does not parse.",
                 ],
-                vec!["actor.stat('core/strength')"],
+                vec!["actor.stat('garden/strength')"],
             ),
             dsl_operator(
                 "ReadTargetPlacement",
@@ -779,7 +779,7 @@ pub fn dsl_reference() -> DslReference {
                 vec![
                     "`target.grounded` is true for every entity target, including self and entities selected by binding extent. For an item target it tests whether the item itself is on the ground. `target.owned` includes items carried or equipped by the acting body. `target.contained` tests loose carriage directly inside a grounded non-body container.",
                     "Exactly one term is true for a classified target. Reading placement without a classification raises an unknown-field error.",
-                    "Replace `target.has_niche('core/<term>')` and `target.state('core/<term>')` with `target.<term>`. Replace `actor.has_capability('core/owned')` with `target.owned`. Reapply the manifest to recompile stored expressions. To expose a niche to clients, define a bundle-owned niche with a placement predicate.",
+                    "Replace retired kernel-fact method calls with `target.<term>`; use `target.owned` for the ownership fact. Reapply the manifest to recompile stored expressions. To expose a niche to clients, define a bundle-owned niche with a placement predicate.",
                 ],
                 vec!["target.grounded"],
             ),
@@ -796,7 +796,7 @@ pub fn dsl_reference() -> DslReference {
                     "`world.tick` is the current world tick; `actor.dispatch_arg_quantity` the `quantity` argument of the dispatching action; `actor.resolution_roll_modifier` the composed roll modifier of the resolution (1 advantage, -1 disadvantage, 0 neither).",
                     "`target.distance_to_actor_mm` is the actor-target distance in millimetres; `actor.distance_to_departed_mm` and `actor.distance_to_destination_mm` are a reacting actor's distances to the node a mover leaves and enters.",
                     "`target.entity_id` and `target.session_id` name the condition holder a hook runs for.",
-                    "A fact the caller did not compute is missing, never zero: a predicate reading it is an unknown-field error. The old spelling `<subject>.stat('core/<term>')` is refused.",
+                    "A fact the caller did not compute is missing, never zero: a predicate reading it is an unknown-field error. The retired `stat` spelling of kernel facts is refused.",
                 ],
                 vec!["actor.dispatch_arg_quantity"],
             ),
@@ -809,7 +809,7 @@ pub fn dsl_reference() -> DslReference {
                         "subject",
                         "actor|target|session|world|`bindings.<name>` (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`)",
                     ),
-                    dsl_arg("field_id", "authored or core field id"),
+                    dsl_arg("field_id", "authored field id"),
                 ],
                 vec![
                     "Reads the EFFECTIVE integer value — base fact plus active modifier composition (e.g. condition-driven modifiers). `stat` reads the base value; `effective` opts in to the composed value.",
@@ -825,7 +825,7 @@ pub fn dsl_reference() -> DslReference {
                         "subject",
                         "`<subject>.substrate_id` (actor|target|session|world|`bindings.<name>`); `$event.kind` / `$event.detail.<text field>`; `<subject>.text('id')` (actor|target|location|session|world) only as a `roll_table(...)` or `.source(...)` argument",
                     ),
-                    dsl_arg("field_id", "authored or core field id"),
+                    dsl_arg("field_id", "authored field id"),
                 ],
                 vec![
                     "Reads a text fact supplied by the caller. There is no general text read: only the three forms in `subject` produce a ReadText node.",
@@ -842,7 +842,7 @@ pub fn dsl_reference() -> DslReference {
                         "subject",
                         "actor|target|location|session|world (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`)",
                     ),
-                    dsl_arg("field_id", "authored or core field id"),
+                    dsl_arg("field_id", "authored field id"),
                 ],
                 vec![
                     "Reads a boolean fact supplied by the caller via `<subject>.state('id')`.",
@@ -894,7 +894,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("capability_id", "capability definition id"),
                 ],
                 vec!["Checks capability membership in the subject fact pool."],
-                vec!["actor.has_capability('core/open')"],
+                vec!["actor.has_capability('garden/open')"],
             ),
             dsl_operator(
                 "HasItem",
@@ -908,7 +908,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("item_def_id", "item definition id"),
                 ],
                 vec!["Checks item membership in the subject fact pool."],
-                vec!["actor.has_item('core/torch')"],
+                vec!["actor.has_item('garden/torch')"],
             ),
             dsl_operator(
                 "HasNiche",
@@ -922,7 +922,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("niche_id", "niche definition id"),
                 ],
                 vec!["Checks niche membership in the subject fact pool."],
-                vec!["target.has_niche('core/container')"],
+                vec!["target.has_niche('garden/container')"],
             ),
             dsl_operator(
                 "HasTag",
@@ -965,7 +965,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("condition_definition_id", "condition definition id"),
                 ],
                 vec!["Checks active condition/status membership."],
-                vec!["actor.status('core/poisoned') == true"],
+                vec!["actor.status('garden/poisoned') == true"],
             ),
             dsl_operator(
                 "ImpliedByCount",
@@ -979,7 +979,7 @@ pub fn dsl_reference() -> DslReference {
                     "Reads a kernel-pre-populated count of other active rows whose definitions imply the child condition.",
                     "The evaluator never reads database tables; empty context returns 0.",
                 ],
-                vec!["implied_by_count('core/condition/incapacitated') == 0"],
+                vec!["implied_by_count('garden/condition/incapacitated') == 0"],
             ),
             dsl_operator(
                 "ParticipantTagGroupCount",
@@ -996,7 +996,7 @@ pub fn dsl_reference() -> DslReference {
                     "Reads a kernel-pre-populated count of distinct matching tag values among session participants.",
                     "A missing pre-populated fact is an evaluation error, never a silent zero.",
                 ],
-                vec!["participant_tag_group_count('side:', 'core/condition/unavailable') <= 1"],
+                vec!["participant_tag_group_count('side:', 'garden/condition/unavailable') <= 1"],
             ),
             dsl_operator(
                 "PeersNearTarget",
@@ -1045,7 +1045,7 @@ pub fn dsl_reference() -> DslReference {
                     "Reads the authored pool_ms_per_round constant of an economy channel.",
                     "A missing kernel-pre-populated fact is an evaluation error, never a silent zero.",
                 ],
-                vec!["channel_pool('core/action_class/primary')"],
+                vec!["channel_pool('garden/action_class/primary')"],
             ),
             dsl_operator(
                 "TracePresent",
@@ -1059,7 +1059,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("trace_kind_id", "trace kind id"),
                 ],
                 vec!["Checks whether a trace kind is present for the subject."],
-                vec!["target.trace('core/opened')"],
+                vec!["target.trace('garden/opened')"],
             ),
             dsl_operator(
                 "KnowsEntity",
@@ -1086,7 +1086,7 @@ pub fn dsl_reference() -> DslReference {
                     "Short-circuits to false when any operand is false.",
                     "Binds LOOSER than `||`: `a && b || c` parses as `a && (b || c)`. Boolean terms cannot be parenthesised.",
                 ],
-                vec!["actor.has_capability('core/open') && target.has_tag('locked')"],
+                vec!["actor.has_capability('garden/open') && target.has_tag('locked')"],
             ),
             dsl_operator(
                 "Or",
@@ -1117,7 +1117,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("right", "same value type as left"),
                 ],
                 vec!["Both operands must have the same comparable value type."],
-                vec!["actor.stat('core/strength') >= 10"],
+                vec!["actor.stat('garden/strength') >= 10"],
             ),
             dsl_operator(
                 "Arithmetic",
@@ -1129,7 +1129,7 @@ pub fn dsl_reference() -> DslReference {
                     dsl_arg("right", "int node id"),
                 ],
                 vec!["Division by zero is rejected at evaluation time."],
-                vec!["max(actor.stat('core/strength'), 2)"],
+                vec!["max(actor.stat('garden/strength'), 2)"],
             ),
             dsl_operator(
                 "Cond",
@@ -1166,7 +1166,7 @@ pub fn dsl_reference() -> DslReference {
                     "Compares a roll result against a target number. The first argument must be a literal die token; the parser synthesizes the Roll node from it.",
                     "Consults the composed roll bias; success is a LOWER roll here, so Advantage keeps the min of two draws (the favorable direction flips relative to Roll).",
                 ],
-                vec!["roll_under(1d20, actor.stat('core/dexterity'))"],
+                vec!["roll_under(1d20, actor.stat('garden/dexterity'))"],
             ),
             dsl_operator(
                 "RollTable",
@@ -1181,7 +1181,7 @@ pub fn dsl_reference() -> DslReference {
                     "Draws from an authored roll table; only the int-drawing form is parseable — there is no Outcome-returning form.",
                     "Int-valued draws consult the composed roll bias (Advantage re-draws and keeps the max, Disadvantage the min).",
                 ],
-                vec!["roll_table('core/random_event')"],
+                vec!["roll_table('garden/random_event')"],
             ),
             dsl_operator(
                 "DslSource",
@@ -1233,7 +1233,7 @@ pub fn dsl_reference() -> DslReference {
                 vec![
                     "Outcome DSL text in `outcome_templates.outcome_expression_source`; the server runs the steps in authored order.",
                 ],
-                vec!["sequence(invoke_outcome_graph('core/open_container'), invoke_outcome_graph('core/emit_noise'))"],
+                vec!["sequence(invoke_outcome_graph('garden/open_container'), invoke_outcome_graph('garden/emit_noise'))"],
             ),
             dsl_operator(
                 "InvokeOutcomeGraph",
@@ -1243,7 +1243,7 @@ pub fn dsl_reference() -> DslReference {
                 vec![
                     "Outcome DSL text in `outcome_templates.outcome_expression_source`; delegates to an authored `[[outcome_graphs]]` graph.",
                 ],
-                vec!["invoke_outcome_graph('core/open_container')"],
+                vec!["invoke_outcome_graph('garden/open_container')"],
             ),
             frame_write_operator(
                 "ModifyResource",
@@ -1262,7 +1262,7 @@ pub fn dsl_reference() -> DslReference {
                     "Author a `[[consequence_frame_writes]]` row whose `frame_write` is `{ ModifyResource = { actor, resource, delta_source } }`.",
                 ],
                 vec![
-                    "{ ModifyResource = { actor = \"Actor\", resource = \"core/hp\", delta_source = \"-3\" } }",
+                    "{ ModifyResource = { actor = \"Actor\", resource = \"garden/hp\", delta_source = \"-3\" } }",
                 ],
             ),
             frame_write_operator(
@@ -1283,7 +1283,7 @@ pub fn dsl_reference() -> DslReference {
                     "Author a `[[consequence_frame_writes]]` row whose `frame_write` is `{ ApplyStatus = { target_kind, target_ref, condition_definition_id } }`.",
                 ],
                 vec![
-                    "{ ApplyStatus = { target_kind = \"entity\", target_ref = \"Target\", condition_definition_id = \"core/poisoned\" } }",
+                    "{ ApplyStatus = { target_kind = \"entity\", target_ref = \"Target\", condition_definition_id = \"garden/poisoned\" } }",
                 ],
             ),
             frame_write_operator(
@@ -1304,7 +1304,7 @@ pub fn dsl_reference() -> DslReference {
                     "`carry_occurrence` copies only the admitted occurrence id into answer history as a decimal string; unbound actions omit it. Response tags `ui.response-slot=<positive integer>` identify syntax without parsing action ids or labels.",
                 ],
                 vec![
-                    "{ Inscribe = { kind = \"core/opened\", location_kind = \"binding\", location_ref = \"ActorSpatialRef\", payload_json = \"{}\" } }",
+                    "{ Inscribe = { kind = \"garden/opened\", location_kind = \"binding\", location_ref = \"ActorSpatialRef\", payload_json = \"{}\" } }",
                 ],
             ),
             dsl_operator(
@@ -1324,7 +1324,7 @@ pub fn dsl_reference() -> DslReference {
                     "Every argument is a single-quoted string; a malformed `fact_id=value` or `outcome_id=outcome_graph_id` pair fails at execution time.",
                 ],
                 vec![
-                    "arbitrate('core/dialogue_choice', 'mood=tense', 'agree=core/dialogue/agree', 'refuse=core/dialogue/refuse')",
+                    "arbitrate('garden/dialogue_choice', 'mood=tense', 'agree=garden/dialogue/agree', 'refuse=garden/dialogue/refuse')",
                 ],
             ),
         ],

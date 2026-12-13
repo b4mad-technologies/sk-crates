@@ -145,5 +145,8 @@ try {
         server.close();
     }
 } finally {
-    rmSync(project, { recursive: true, force: true });
+    // Chrome helpers can briefly keep writing the profile after the main
+    // process exits. Retry transient removal errors with bounded backoff;
+    // persistent cleanup failures still fail the test.
+    rmSync(project, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }

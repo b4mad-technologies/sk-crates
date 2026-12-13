@@ -36,6 +36,9 @@ surface: it is written as a structured `[[consequence_frame_writes]]` row,
 and its example is that row's `frame_write` value (see
 [the manifest format](manifest-format.md#consequence_frame_writes)).
 
+Example ids under `garden/` refer to content authored by an example bundle;
+an empty world supplies none of those rows.
+
 ## Operators
 
 ### BoolLiteral
@@ -96,14 +99,14 @@ Written as DSL text.
 | Arg | Shape |
 |---|---|
 | `subject` | actor\|target\|session\|world\|`bindings.<name>` (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`); `$event.detail.<int field>` |
-| `field_id` | authored or core field id |
+| `field_id` | authored field id |
 
 - Reads an integer fact supplied by the caller: `<subject>.stat('id')`, `bindings.<name>.<field>`, a bare binding name, or an int-typed `$event.detail.<field>`.
 - `location` is not a number-read subject — `location.stat(...)` does not parse.
 
 Examples:
 
-- `actor.stat('core/strength')`
+- `actor.stat('garden/strength')`
 
 ### ReadTargetPlacement
 
@@ -117,7 +120,7 @@ Written as DSL text.
 
 - `target.grounded` is true for every entity target, including self and entities selected by binding extent. For an item target it tests whether the item itself is on the ground. `target.owned` includes items carried or equipped by the acting body. `target.contained` tests loose carriage directly inside a grounded non-body container.
 - Exactly one term is true for a classified target. Reading placement without a classification raises an unknown-field error.
-- Replace `target.has_niche('core/<term>')` and `target.state('core/<term>')` with `target.<term>`. Replace `actor.has_capability('core/owned')` with `target.owned`. Reapply the manifest to recompile stored expressions. To expose a niche to clients, define a bundle-owned niche with a placement predicate.
+- Replace retired kernel-fact method calls with `target.<term>`; use `target.owned` for the ownership fact. Reapply the manifest to recompile stored expressions. To expose a niche to clients, define a bundle-owned niche with a placement predicate.
 
 Examples:
 
@@ -137,7 +140,7 @@ Written as DSL text.
 - `world.tick` is the current world tick; `actor.dispatch_arg_quantity` the `quantity` argument of the dispatching action; `actor.resolution_roll_modifier` the composed roll modifier of the resolution (1 advantage, -1 disadvantage, 0 neither).
 - `target.distance_to_actor_mm` is the actor-target distance in millimetres; `actor.distance_to_departed_mm` and `actor.distance_to_destination_mm` are a reacting actor's distances to the node a mover leaves and enters.
 - `target.entity_id` and `target.session_id` name the condition holder a hook runs for.
-- A fact the caller did not compute is missing, never zero: a predicate reading it is an unknown-field error. The old spelling `<subject>.stat('core/<term>')` is refused.
+- A fact the caller did not compute is missing, never zero: a predicate reading it is an unknown-field error. The retired `stat` spelling of kernel facts is refused.
 
 Examples:
 
@@ -152,7 +155,7 @@ Written as DSL text.
 | Arg | Shape |
 |---|---|
 | `subject` | actor\|target\|session\|world\|`bindings.<name>` (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`) |
-| `field_id` | authored or core field id |
+| `field_id` | authored field id |
 
 - Reads the EFFECTIVE integer value — base fact plus active modifier composition (e.g. condition-driven modifiers). `stat` reads the base value; `effective` opts in to the composed value.
 
@@ -169,7 +172,7 @@ Written as DSL text.
 | Arg | Shape |
 |---|---|
 | `subject` | `<subject>.substrate_id` (actor\|target\|session\|world\|`bindings.<name>`); `$event.kind` / `$event.detail.<text field>`; `<subject>.text('id')` (actor\|target\|location\|session\|world) only as a `roll_table(...)` or `.source(...)` argument |
-| `field_id` | authored or core field id |
+| `field_id` | authored field id |
 
 - Reads a text fact supplied by the caller. There is no general text read: only the three forms in `subject` produce a ReadText node.
 - `.text('id')` is not a free-standing expression — it parses only inside the id argument of `roll_table(...)` or `<subject>.source(...)`.
@@ -187,7 +190,7 @@ Written as DSL text.
 | Arg | Shape |
 |---|---|
 | `subject` | actor\|target\|location\|session\|world (chains `actor.wielded_item.…` / `actor.equipped_item('<slot>').…`) |
-| `field_id` | authored or core field id |
+| `field_id` | authored field id |
 
 - Reads a boolean fact supplied by the caller via `<subject>.state('id')`.
 - Inside a macro body, a Bool-typed macro parameter name also reads as a ReadBool.
@@ -245,7 +248,7 @@ Written as DSL text.
 
 Examples:
 
-- `actor.has_capability('core/open')`
+- `actor.has_capability('garden/open')`
 
 ### HasItem
 
@@ -262,7 +265,7 @@ Written as DSL text.
 
 Examples:
 
-- `actor.has_item('core/torch')`
+- `actor.has_item('garden/torch')`
 
 ### HasNiche
 
@@ -279,7 +282,7 @@ Written as DSL text.
 
 Examples:
 
-- `target.has_niche('core/container')`
+- `target.has_niche('garden/container')`
 
 ### HasTag
 
@@ -332,7 +335,7 @@ Written as DSL text.
 
 Examples:
 
-- `actor.status('core/poisoned') == true`
+- `actor.status('garden/poisoned') == true`
 
 ### ImpliedByCount
 
@@ -349,7 +352,7 @@ Written as DSL text.
 
 Examples:
 
-- `implied_by_count('core/condition/incapacitated') == 0`
+- `implied_by_count('garden/condition/incapacitated') == 0`
 
 ### ParticipantTagGroupCount
 
@@ -367,7 +370,7 @@ Written as DSL text.
 
 Examples:
 
-- `participant_tag_group_count('side:', 'core/condition/unavailable') <= 1`
+- `participant_tag_group_count('side:', 'garden/condition/unavailable') <= 1`
 
 ### PeersNearTarget
 
@@ -421,7 +424,7 @@ Written as DSL text.
 
 Examples:
 
-- `channel_pool('core/action_class/primary')`
+- `channel_pool('garden/action_class/primary')`
 
 ### TracePresent
 
@@ -438,7 +441,7 @@ Written as DSL text.
 
 Examples:
 
-- `target.trace('core/opened')`
+- `target.trace('garden/opened')`
 
 ### KnowsEntity
 
@@ -472,7 +475,7 @@ Written as DSL text.
 
 Examples:
 
-- `actor.has_capability('core/open') && target.has_tag('locked')`
+- `actor.has_capability('garden/open') && target.has_tag('locked')`
 
 ### Or
 
@@ -523,7 +526,7 @@ Written as DSL text.
 
 Examples:
 
-- `actor.stat('core/strength') >= 10`
+- `actor.stat('garden/strength') >= 10`
 
 ### Arithmetic
 
@@ -541,7 +544,7 @@ Written as DSL text.
 
 Examples:
 
-- `max(actor.stat('core/strength'), 2)`
+- `max(actor.stat('garden/strength'), 2)`
 
 ### Cond
 
@@ -594,7 +597,7 @@ Written as DSL text.
 
 Examples:
 
-- `roll_under(1d20, actor.stat('core/dexterity'))`
+- `roll_under(1d20, actor.stat('garden/dexterity'))`
 
 ### RollTable
 
@@ -612,7 +615,7 @@ Written as DSL text.
 
 Examples:
 
-- `roll_table('core/random_event')`
+- `roll_table('garden/random_event')`
 
 ### DslSource
 
@@ -670,7 +673,7 @@ Written as DSL text.
 
 Examples:
 
-- `sequence(invoke_outcome_graph('core/open_container'), invoke_outcome_graph('core/emit_noise'))`
+- `sequence(invoke_outcome_graph('garden/open_container'), invoke_outcome_graph('garden/emit_noise'))`
 
 ### InvokeOutcomeGraph
 
@@ -686,7 +689,7 @@ Written as DSL text.
 
 Examples:
 
-- `invoke_outcome_graph('core/open_container')`
+- `invoke_outcome_graph('garden/open_container')`
 
 ### ModifyResource
 
@@ -705,7 +708,7 @@ Expression kind: `outcome`. Returns: `Outcome`.
 
 Examples:
 
-- `{ ModifyResource = { actor = "Actor", resource = "core/hp", delta_source = "-3" } }`
+- `{ ModifyResource = { actor = "Actor", resource = "garden/hp", delta_source = "-3" } }`
 
 ### ApplyStatus
 
@@ -725,7 +728,7 @@ Expression kind: `outcome`. Returns: `Outcome`.
 
 Examples:
 
-- `{ ApplyStatus = { target_kind = "entity", target_ref = "Target", condition_definition_id = "core/poisoned" } }`
+- `{ ApplyStatus = { target_kind = "entity", target_ref = "Target", condition_definition_id = "garden/poisoned" } }`
 
 ### EmitTrace
 
@@ -748,7 +751,7 @@ Expression kind: `outcome`. Returns: `Outcome`.
 
 Examples:
 
-- `{ Inscribe = { kind = "core/opened", location_kind = "binding", location_ref = "ActorSpatialRef", payload_json = "{}" } }`
+- `{ Inscribe = { kind = "garden/opened", location_kind = "binding", location_ref = "ActorSpatialRef", payload_json = "{}" } }`
 
 ### Arbitrate
 
@@ -767,4 +770,4 @@ Written as DSL text.
 
 Examples:
 
-- `arbitrate('core/dialogue_choice', 'mood=tense', 'agree=core/dialogue/agree', 'refuse=core/dialogue/refuse')`
+- `arbitrate('garden/dialogue_choice', 'mood=tense', 'agree=garden/dialogue/agree', 'refuse=garden/dialogue/refuse')`

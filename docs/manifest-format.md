@@ -8,6 +8,9 @@ top-level fields and every row kind a manifest may hold. It comes from
 comments of `crates/spellkave-schema`. Fields whose name ends in `_source`
 hold DSL text, described in [the DSL grammar](dsl-grammar.md).
 
+An empty world supplies no content rows. Bundles must author the vocabulary
+and content they reference; `garden/` ids below name an example bundle.
+
 ## Required header
 
 Every manifest starts with the schema line and the schema version.
@@ -187,7 +190,7 @@ Template-owned participant declaration. Open `role_id` maps to one exact equippe
 
 Authoring shape for `anchor_kind_definition`.
 
-Modders add new anchor-kind vocabulary by writing `[[anchor_kind_definitions]]` rows in their bundle TOML. The kernel dispatches by `resolution_shape` (`H3Cell` / `PlaceNode`), not by `kind_id`. The server seeds core anchor kinds at bootstrap under `bundle_id="core"`; modders must not re-author those rows.
+Modders add new anchor-kind vocabulary by writing `[[anchor_kind_definitions]]` rows in their bundle TOML. The kernel dispatches by `resolution_shape` (`H3Cell` / `PlaceNode`), not by `kind_id`. An empty world has no anchor-kind rows; bundles must author the anchor kinds they use.
 
 | Field | Required | Type | Default | Description |
 |---|---|---|---|---|
@@ -207,7 +210,7 @@ Area-shape vocabulary row. `parameter_schema_json` is a JSON object keyed by par
 | `bundle_id` | yes | `string` |  |  |
 | `description` | no | `string` | `""` |  |
 | `geometry` | yes | `string` |  | The geometry the world server evaluates: `"Sphere"`, `"Cone"`, `"Line"`, `"Cube"` or `"NodeBall"` (its closed `AreaGeometry`). The server reads the geometry, never the shape id; the validator refuses an unknown value (MF-VAL-393). |
-| `parameter_schema_json` | yes | `string` |  |  |
+| `parameter_schema_json` | yes | `string` |  | A JSON object mapping parameter names to type hints, e.g. `{"radius_m":"f32"}`. |
 | `shape_id` | yes | `string` |  |  |
 
 ### audience_kind_definitions
@@ -337,7 +340,7 @@ Reusable session-grid authoring surface. Runtime opens still mint an ephemeral p
 | `cell_shape_id` | yes | `string` |  | Cube-geometry area shape stamped on every generated grid cell. The shape must belong to this bundle or a transitive `depends_on` bundle. |
 | `cell_size_m` | no | `number` | `1.524` |  |
 | `description` | no | `string` |  | Authored description — open string, never load-bearing. |
-| `distance_metric_id` | no | `string` or `null` |  | `distance_metric_definition.metric_id` the minted grid measures pairwise node distances under (e.g. `core/metric/chebyshev` for SRD 5.2's "every square is 5 ft"). Omitted ⇒ Euclidean. An unknown id is a validation error (MF-VAL-332). |
+| `distance_metric_id` | no | `string` or `null` |  | `distance_metric_definition.metric_id` the minted grid measures pairwise node distances under (e.g. `garden/metric/chebyshev` for SRD 5.2's "every square is 5 ft"). Omitted ⇒ Euclidean. An unknown id is a validation error (MF-VAL-332). |
 | `edge_affordance_bindings_json` | no | `string` | `"{}"` |  |
 | `edge_affordance_template_id` | yes | `string` |  |  |
 | `edge_overrides_json` | no | `string` | `"[]"` |  |
@@ -389,8 +392,8 @@ While an admitted condition is active on a body, derive this capability and exte
 | `implies` | no | array of `string` | `[]` | Condition cascade — SRD-canonical "implies" edge. When this condition is applied to a target via `ApplyStatus`, each id listed here is also applied to the same target (recursively, with cycle + duplicate guards). Empty `Vec` = no cascade. For example, Paralyzed implies Incapacitated, while Unconscious implies Incapacitated and Prone. `apply_status::execute` inserts the implied conditions. The remove path and reference-counting semantics remain deferred. |
 | `modifier_template_id` | no | `string` | `""` |  |
 | `observable` | no | `boolean` | `true` |  |
-| `remove_time_policy` | no | `string` | `"core/remove_policy/independent_lifetime"` |  |
-| `stacking_rule` | no | `string` | `"core/stacking/single"` |  |
+| `remove_time_policy` | no | `string` | `"core/remove_policy/independent_lifetime"` | Legacy default, `core/remove_policy/independent_lifetime`, is an identifier only. No removal policy row is preloaded; the bundle must author the referenced row. |
+| `stacking_rule` | no | `string` | `"core/stacking/single"` | Legacy default, `core/stacking/single`, is an identifier only. No stacking discipline row is preloaded; the bundle must author the referenced row. |
 | `suppresses_capability_while_active` | no | array of `string` | `[]` | Capability ids SUPPRESSED on the bearer while it carries an active instance of this condition — the negative twin of `grants_capability_while_active`. The two are not interchangeable: granting ADDS to an open vocabulary, suppressing SUBTRACTS from it. Expressing a grant as a suppression would mean first giving every entity every conceivable capability and then masking, which an open vocabulary cannot do. Applies to the bearer AS AN ACTOR only. A condition that stops a creature acting must not stop it being acted UPON: "Speak with Dead" is the caster's affordance targeting a corpse that is itself Incapacitated, and must stay authorable. `capability_ids_for_actor` enforces that split — the Target-subject fact pool never applies it. |
 
 ### condition_remove_policy_definitions
@@ -483,7 +486,7 @@ A reusable typed DSL expression fragment. The macro-aware compiler owns parsing 
 
 `[[economy_channel_definitions]]`, schema type `EconomyChannelDefinitionRow`.
 
-Action-economy: a per-turn action budget class. The `core` bootstrap ships `standard`/`bonus`/`reaction`/`free`; modders may author their own (e.g. a "swift" channel) with no Rust change. Mirrors the live `economy_channel_definitions` table.
+Action-economy: a per-turn action budget class. No channels are preloaded. Bundles author the channels they use (e.g. a "swift" channel) with no Rust change. Mirrors the live `economy_channel_definitions` table.
 
 | Field | Required | Type | Default | Description |
 |---|---|---|---|---|
@@ -1498,7 +1501,7 @@ Field names mirror the table columns one to one so apply needs no renaming.
 
 `[[turn_scheduler]]`, schema type `TurnSchedulerRow`.
 
-Action-economy: how `r_advance_turn` selects the next acting actor. The `core` bundle supplies `core/turn/round_robin_scheduler`; exactly one row with `active = true` must exist per world. Mirrors the live `turn_scheduler` table, including `order_roll_source` (DSL expression for `RolledOrder` scheduling).
+Action-economy: how `r_advance_turn` selects the next acting actor. No scheduler is preloaded; a bundle must author a scheduler (e.g. `garden/turn/round_robin_scheduler`). Exactly one row with `active = true` must exist per world that uses turn scheduling. Mirrors the live `turn_scheduler` table, including `order_roll_source` (DSL expression for `RolledOrder` scheduling).
 
 | Field | Required | Type | Default | Description |
 |---|---|---|---|---|

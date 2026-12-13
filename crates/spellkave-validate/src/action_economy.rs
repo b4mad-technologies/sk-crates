@@ -1475,6 +1475,9 @@ fn round_duration_is_whole_ticks(round_duration_ms: u64, fiction_ms_per_tick: u6
         || (fiction_ms_per_tick > 0 && round_duration_ms.is_multiple_of(fiction_ms_per_tick))
 }
 
+// Matches the session-open allocation bound; runtime also checks caller overrides.
+const MAX_GRID_CELLS: u64 = 1024;
+
 fn validate_combat_grid_blueprints(
     manifest: &Manifest,
     live: Option<&LiveVocabulary>,
@@ -1518,6 +1521,22 @@ fn validate_combat_grid_blueprints(
                 path: format!("combat_grid_blueprints[{}]", row.blueprint_id),
                 span: None,
                 hint: None,
+                details: None,
+            });
+        }
+        // Widen before multiplication: every pair of u32 extents fits in u64.
+        let cells = u64::from(row.width) * u64::from(row.height);
+        if cells > MAX_GRID_CELLS {
+            diags.push(Diagnostic {
+                code: MF_VAL_COMBAT_GRID_BLUEPRINT_SHAPE.to_owned(),
+                severity: Severity::Fatal,
+                message: format!(
+                    "combat_grid_blueprint '{}' {}x{} exceeds {MAX_GRID_CELLS} tactical grid cells",
+                    row.blueprint_id, row.width, row.height
+                ),
+                path: format!("combat_grid_blueprints[{}]", row.blueprint_id),
+                span: None,
+                hint: Some("reduce the blueprint width and height to at most 1024 cells".into()),
                 details: None,
             });
         }
