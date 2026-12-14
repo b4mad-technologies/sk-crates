@@ -2,7 +2,7 @@
 // WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 
 #![allow(unused, clippy::all)]
-use super::event_channel_spend_type::EventChannelSpend;
+use super::event_channel_spend_observation_type::EventChannelSpendObservation;
 use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 /// Table handle for the table `event_channel_spend`.
@@ -14,7 +14,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 /// but to directly chain method calls,
 /// like `ctx.db.event_channel_spend().on_insert(...)`.
 pub struct EventChannelSpendTableHandle<'ctx> {
-    imp: __sdk::TableHandle<EventChannelSpend>,
+    imp: __sdk::TableHandle<EventChannelSpendObservation>,
     ctx: std::marker::PhantomData<&'ctx super::RemoteTables>,
 }
 
@@ -22,7 +22,7 @@ pub struct EventChannelSpendTableHandle<'ctx> {
 pub struct EventChannelSpendTableAccessor;
 
 impl __sdk::TableAccessor<super::RemoteTables> for EventChannelSpendTableAccessor {
-    type Row = EventChannelSpend;
+    type Row = EventChannelSpendObservation;
     type Handle<'db> = EventChannelSpendTableHandle<'db>;
 
     fn get<'db>(db: &'db super::RemoteTables) -> Self::Handle<'db> {
@@ -45,7 +45,7 @@ impl EventChannelSpendTableAccess for super::RemoteTables {
         EventChannelSpendTableHandle {
             imp: self
                 .imp
-                .get_table::<EventChannelSpend>("event_channel_spend"),
+                .get_table::<EventChannelSpendObservation>("event_channel_spend"),
             ctx: std::marker::PhantomData,
         }
     }
@@ -55,25 +55,25 @@ pub struct EventChannelSpendInsertCallbackId(__sdk::CallbackId);
 pub struct EventChannelSpendDeleteCallbackId(__sdk::CallbackId);
 
 impl<'ctx> __sdk::TableLike for EventChannelSpendTableHandle<'ctx> {
-    type Row = EventChannelSpend;
+    type Row = EventChannelSpendObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventChannelSpend> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventChannelSpendObservation> + '_ {
         self.imp.iter()
     }
 }
 
 impl<'ctx> __sdk::Table for EventChannelSpendTableHandle<'ctx> {
-    type Row = EventChannelSpend;
+    type Row = EventChannelSpendObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventChannelSpend> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventChannelSpendObservation> + '_ {
         self.imp.iter()
     }
 
@@ -134,97 +134,38 @@ impl<'ctx> __sdk::WithDelete for EventChannelSpendTableHandle<'ctx> {
     }
 }
 
-pub struct EventChannelSpendUpdateCallbackId(__sdk::CallbackId);
-
-impl<'ctx> __sdk::TableWithPrimaryKey for EventChannelSpendTableHandle<'ctx> {
-    type UpdateCallbackId = EventChannelSpendUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventChannelSpendUpdateCallbackId {
-        EventChannelSpendUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventChannelSpendUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-impl<'ctx> __sdk::WithUpdate for EventChannelSpendTableHandle<'ctx> {
-    type UpdateCallbackId = EventChannelSpendUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventChannelSpendUpdateCallbackId {
-        EventChannelSpendUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventChannelSpendUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-/// Access to the `event_id` unique index on the table `event_channel_spend`,
-/// which allows point queries on the field of the same name
-/// via the [`EventChannelSpendEventIdUnique::find`] method.
-///
-/// Users are encouraged not to explicitly reference this type,
-/// but to directly chain method calls,
-/// like `ctx.db.event_channel_spend().event_id().find(...)`.
-pub struct EventChannelSpendEventIdUnique<'ctx> {
-    imp: __sdk::UniqueConstraintHandle<EventChannelSpend, u64>,
-    phantom: std::marker::PhantomData<&'ctx super::RemoteTables>,
-}
-
-impl<'ctx> EventChannelSpendTableHandle<'ctx> {
-    /// Get a handle on the `event_id` unique index on the table `event_channel_spend`.
-    pub fn event_id(&self) -> EventChannelSpendEventIdUnique<'ctx> {
-        EventChannelSpendEventIdUnique {
-            imp: self.imp.get_unique_constraint::<u64>("event_id"),
-            phantom: std::marker::PhantomData,
-        }
-    }
-}
-
-impl<'ctx> EventChannelSpendEventIdUnique<'ctx> {
-    /// Find the subscribed row whose `event_id` column value is equal to `col_val`,
-    /// if such a row is present in the client cache.
-    pub fn find(&self, col_val: &u64) -> Option<EventChannelSpend> {
-        self.imp.find(col_val)
-    }
-}
-
 #[doc(hidden)]
 pub(super) fn register_table(client_cache: &mut __sdk::ClientCache<super::RemoteModule>) {
-    let _table = client_cache.get_or_make_table::<EventChannelSpend>("event_channel_spend");
-    _table.add_unique_constraint::<u64>("event_id", |row| &row.event_id);
+    let _table =
+        client_cache.get_or_make_table::<EventChannelSpendObservation>("event_channel_spend");
 }
 
 #[doc(hidden)]
 pub(super) fn parse_table_update(
     raw_updates: __ws::v2::TableUpdate,
-) -> __sdk::Result<__sdk::TableUpdate<EventChannelSpend>> {
+) -> __sdk::Result<__sdk::TableUpdate<EventChannelSpendObservation>> {
     __sdk::TableUpdate::parse_table_update(raw_updates).map_err(|e| {
-        __sdk::InternalError::failed_parse("TableUpdate<EventChannelSpend>", "TableUpdate")
-            .with_cause(e)
-            .into()
+        __sdk::InternalError::failed_parse(
+            "TableUpdate<EventChannelSpendObservation>",
+            "TableUpdate",
+        )
+        .with_cause(e)
+        .into()
     })
 }
 
 #[allow(non_camel_case_types)]
-/// Extension trait for query builder access to the table `EventChannelSpend`.
+/// Extension trait for query builder access to the table `EventChannelSpendObservation`.
 ///
 /// Implemented for [`__sdk::QueryTableAccessor`].
 pub trait event_channel_spendQueryTableAccess {
     #[allow(non_snake_case)]
-    /// Get a query builder for the table `EventChannelSpend`.
-    fn event_channel_spend(&self) -> __sdk::__query_builder::Table<EventChannelSpend>;
+    /// Get a query builder for the table `EventChannelSpendObservation`.
+    fn event_channel_spend(&self) -> __sdk::__query_builder::Table<EventChannelSpendObservation>;
 }
 
 impl event_channel_spendQueryTableAccess for __sdk::QueryTableAccessor {
-    fn event_channel_spend(&self) -> __sdk::__query_builder::Table<EventChannelSpend> {
+    fn event_channel_spend(&self) -> __sdk::__query_builder::Table<EventChannelSpendObservation> {
         __sdk::__query_builder::Table::new("event_channel_spend")
     }
 }

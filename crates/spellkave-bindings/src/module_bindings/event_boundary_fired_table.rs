@@ -2,7 +2,7 @@
 // WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 
 #![allow(unused, clippy::all)]
-use super::event_boundary_fired_type::EventBoundaryFired;
+use super::event_boundary_fired_observation_type::EventBoundaryFiredObservation;
 use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 /// Table handle for the table `event_boundary_fired`.
@@ -14,7 +14,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 /// but to directly chain method calls,
 /// like `ctx.db.event_boundary_fired().on_insert(...)`.
 pub struct EventBoundaryFiredTableHandle<'ctx> {
-    imp: __sdk::TableHandle<EventBoundaryFired>,
+    imp: __sdk::TableHandle<EventBoundaryFiredObservation>,
     ctx: std::marker::PhantomData<&'ctx super::RemoteTables>,
 }
 
@@ -22,7 +22,7 @@ pub struct EventBoundaryFiredTableHandle<'ctx> {
 pub struct EventBoundaryFiredTableAccessor;
 
 impl __sdk::TableAccessor<super::RemoteTables> for EventBoundaryFiredTableAccessor {
-    type Row = EventBoundaryFired;
+    type Row = EventBoundaryFiredObservation;
     type Handle<'db> = EventBoundaryFiredTableHandle<'db>;
 
     fn get<'db>(db: &'db super::RemoteTables) -> Self::Handle<'db> {
@@ -45,7 +45,7 @@ impl EventBoundaryFiredTableAccess for super::RemoteTables {
         EventBoundaryFiredTableHandle {
             imp: self
                 .imp
-                .get_table::<EventBoundaryFired>("event_boundary_fired"),
+                .get_table::<EventBoundaryFiredObservation>("event_boundary_fired"),
             ctx: std::marker::PhantomData,
         }
     }
@@ -55,25 +55,25 @@ pub struct EventBoundaryFiredInsertCallbackId(__sdk::CallbackId);
 pub struct EventBoundaryFiredDeleteCallbackId(__sdk::CallbackId);
 
 impl<'ctx> __sdk::TableLike for EventBoundaryFiredTableHandle<'ctx> {
-    type Row = EventBoundaryFired;
+    type Row = EventBoundaryFiredObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventBoundaryFired> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventBoundaryFiredObservation> + '_ {
         self.imp.iter()
     }
 }
 
 impl<'ctx> __sdk::Table for EventBoundaryFiredTableHandle<'ctx> {
-    type Row = EventBoundaryFired;
+    type Row = EventBoundaryFiredObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventBoundaryFired> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventBoundaryFiredObservation> + '_ {
         self.imp.iter()
     }
 
@@ -134,97 +134,38 @@ impl<'ctx> __sdk::WithDelete for EventBoundaryFiredTableHandle<'ctx> {
     }
 }
 
-pub struct EventBoundaryFiredUpdateCallbackId(__sdk::CallbackId);
-
-impl<'ctx> __sdk::TableWithPrimaryKey for EventBoundaryFiredTableHandle<'ctx> {
-    type UpdateCallbackId = EventBoundaryFiredUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventBoundaryFiredUpdateCallbackId {
-        EventBoundaryFiredUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventBoundaryFiredUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-impl<'ctx> __sdk::WithUpdate for EventBoundaryFiredTableHandle<'ctx> {
-    type UpdateCallbackId = EventBoundaryFiredUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventBoundaryFiredUpdateCallbackId {
-        EventBoundaryFiredUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventBoundaryFiredUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-/// Access to the `event_id` unique index on the table `event_boundary_fired`,
-/// which allows point queries on the field of the same name
-/// via the [`EventBoundaryFiredEventIdUnique::find`] method.
-///
-/// Users are encouraged not to explicitly reference this type,
-/// but to directly chain method calls,
-/// like `ctx.db.event_boundary_fired().event_id().find(...)`.
-pub struct EventBoundaryFiredEventIdUnique<'ctx> {
-    imp: __sdk::UniqueConstraintHandle<EventBoundaryFired, u64>,
-    phantom: std::marker::PhantomData<&'ctx super::RemoteTables>,
-}
-
-impl<'ctx> EventBoundaryFiredTableHandle<'ctx> {
-    /// Get a handle on the `event_id` unique index on the table `event_boundary_fired`.
-    pub fn event_id(&self) -> EventBoundaryFiredEventIdUnique<'ctx> {
-        EventBoundaryFiredEventIdUnique {
-            imp: self.imp.get_unique_constraint::<u64>("event_id"),
-            phantom: std::marker::PhantomData,
-        }
-    }
-}
-
-impl<'ctx> EventBoundaryFiredEventIdUnique<'ctx> {
-    /// Find the subscribed row whose `event_id` column value is equal to `col_val`,
-    /// if such a row is present in the client cache.
-    pub fn find(&self, col_val: &u64) -> Option<EventBoundaryFired> {
-        self.imp.find(col_val)
-    }
-}
-
 #[doc(hidden)]
 pub(super) fn register_table(client_cache: &mut __sdk::ClientCache<super::RemoteModule>) {
-    let _table = client_cache.get_or_make_table::<EventBoundaryFired>("event_boundary_fired");
-    _table.add_unique_constraint::<u64>("event_id", |row| &row.event_id);
+    let _table =
+        client_cache.get_or_make_table::<EventBoundaryFiredObservation>("event_boundary_fired");
 }
 
 #[doc(hidden)]
 pub(super) fn parse_table_update(
     raw_updates: __ws::v2::TableUpdate,
-) -> __sdk::Result<__sdk::TableUpdate<EventBoundaryFired>> {
+) -> __sdk::Result<__sdk::TableUpdate<EventBoundaryFiredObservation>> {
     __sdk::TableUpdate::parse_table_update(raw_updates).map_err(|e| {
-        __sdk::InternalError::failed_parse("TableUpdate<EventBoundaryFired>", "TableUpdate")
-            .with_cause(e)
-            .into()
+        __sdk::InternalError::failed_parse(
+            "TableUpdate<EventBoundaryFiredObservation>",
+            "TableUpdate",
+        )
+        .with_cause(e)
+        .into()
     })
 }
 
 #[allow(non_camel_case_types)]
-/// Extension trait for query builder access to the table `EventBoundaryFired`.
+/// Extension trait for query builder access to the table `EventBoundaryFiredObservation`.
 ///
 /// Implemented for [`__sdk::QueryTableAccessor`].
 pub trait event_boundary_firedQueryTableAccess {
     #[allow(non_snake_case)]
-    /// Get a query builder for the table `EventBoundaryFired`.
-    fn event_boundary_fired(&self) -> __sdk::__query_builder::Table<EventBoundaryFired>;
+    /// Get a query builder for the table `EventBoundaryFiredObservation`.
+    fn event_boundary_fired(&self) -> __sdk::__query_builder::Table<EventBoundaryFiredObservation>;
 }
 
 impl event_boundary_firedQueryTableAccess for __sdk::QueryTableAccessor {
-    fn event_boundary_fired(&self) -> __sdk::__query_builder::Table<EventBoundaryFired> {
+    fn event_boundary_fired(&self) -> __sdk::__query_builder::Table<EventBoundaryFiredObservation> {
         __sdk::__query_builder::Table::new("event_boundary_fired")
     }
 }

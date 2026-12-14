@@ -2,7 +2,7 @@
 // WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 
 #![allow(unused, clippy::all)]
-use super::event_channel_window_refresh_type::EventChannelWindowRefresh;
+use super::event_channel_window_refresh_observation_type::EventChannelWindowRefreshObservation;
 use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 /// Table handle for the table `event_channel_window_refresh`.
@@ -14,7 +14,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 /// but to directly chain method calls,
 /// like `ctx.db.event_channel_window_refresh().on_insert(...)`.
 pub struct EventChannelWindowRefreshTableHandle<'ctx> {
-    imp: __sdk::TableHandle<EventChannelWindowRefresh>,
+    imp: __sdk::TableHandle<EventChannelWindowRefreshObservation>,
     ctx: std::marker::PhantomData<&'ctx super::RemoteTables>,
 }
 
@@ -22,7 +22,7 @@ pub struct EventChannelWindowRefreshTableHandle<'ctx> {
 pub struct EventChannelWindowRefreshTableAccessor;
 
 impl __sdk::TableAccessor<super::RemoteTables> for EventChannelWindowRefreshTableAccessor {
-    type Row = EventChannelWindowRefresh;
+    type Row = EventChannelWindowRefreshObservation;
     type Handle<'db> = EventChannelWindowRefreshTableHandle<'db>;
 
     fn get<'db>(db: &'db super::RemoteTables) -> Self::Handle<'db> {
@@ -45,7 +45,7 @@ impl EventChannelWindowRefreshTableAccess for super::RemoteTables {
         EventChannelWindowRefreshTableHandle {
             imp: self
                 .imp
-                .get_table::<EventChannelWindowRefresh>("event_channel_window_refresh"),
+                .get_table::<EventChannelWindowRefreshObservation>("event_channel_window_refresh"),
             ctx: std::marker::PhantomData,
         }
     }
@@ -55,25 +55,25 @@ pub struct EventChannelWindowRefreshInsertCallbackId(__sdk::CallbackId);
 pub struct EventChannelWindowRefreshDeleteCallbackId(__sdk::CallbackId);
 
 impl<'ctx> __sdk::TableLike for EventChannelWindowRefreshTableHandle<'ctx> {
-    type Row = EventChannelWindowRefresh;
+    type Row = EventChannelWindowRefreshObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventChannelWindowRefresh> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventChannelWindowRefreshObservation> + '_ {
         self.imp.iter()
     }
 }
 
 impl<'ctx> __sdk::Table for EventChannelWindowRefreshTableHandle<'ctx> {
-    type Row = EventChannelWindowRefresh;
+    type Row = EventChannelWindowRefreshObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventChannelWindowRefresh> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventChannelWindowRefreshObservation> + '_ {
         self.imp.iter()
     }
 
@@ -134,102 +134,42 @@ impl<'ctx> __sdk::WithDelete for EventChannelWindowRefreshTableHandle<'ctx> {
     }
 }
 
-pub struct EventChannelWindowRefreshUpdateCallbackId(__sdk::CallbackId);
-
-impl<'ctx> __sdk::TableWithPrimaryKey for EventChannelWindowRefreshTableHandle<'ctx> {
-    type UpdateCallbackId = EventChannelWindowRefreshUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventChannelWindowRefreshUpdateCallbackId {
-        EventChannelWindowRefreshUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventChannelWindowRefreshUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-impl<'ctx> __sdk::WithUpdate for EventChannelWindowRefreshTableHandle<'ctx> {
-    type UpdateCallbackId = EventChannelWindowRefreshUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventChannelWindowRefreshUpdateCallbackId {
-        EventChannelWindowRefreshUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventChannelWindowRefreshUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-/// Access to the `event_id` unique index on the table `event_channel_window_refresh`,
-/// which allows point queries on the field of the same name
-/// via the [`EventChannelWindowRefreshEventIdUnique::find`] method.
-///
-/// Users are encouraged not to explicitly reference this type,
-/// but to directly chain method calls,
-/// like `ctx.db.event_channel_window_refresh().event_id().find(...)`.
-pub struct EventChannelWindowRefreshEventIdUnique<'ctx> {
-    imp: __sdk::UniqueConstraintHandle<EventChannelWindowRefresh, u64>,
-    phantom: std::marker::PhantomData<&'ctx super::RemoteTables>,
-}
-
-impl<'ctx> EventChannelWindowRefreshTableHandle<'ctx> {
-    /// Get a handle on the `event_id` unique index on the table `event_channel_window_refresh`.
-    pub fn event_id(&self) -> EventChannelWindowRefreshEventIdUnique<'ctx> {
-        EventChannelWindowRefreshEventIdUnique {
-            imp: self.imp.get_unique_constraint::<u64>("event_id"),
-            phantom: std::marker::PhantomData,
-        }
-    }
-}
-
-impl<'ctx> EventChannelWindowRefreshEventIdUnique<'ctx> {
-    /// Find the subscribed row whose `event_id` column value is equal to `col_val`,
-    /// if such a row is present in the client cache.
-    pub fn find(&self, col_val: &u64) -> Option<EventChannelWindowRefresh> {
-        self.imp.find(col_val)
-    }
-}
-
 #[doc(hidden)]
 pub(super) fn register_table(client_cache: &mut __sdk::ClientCache<super::RemoteModule>) {
-    let _table =
-        client_cache.get_or_make_table::<EventChannelWindowRefresh>("event_channel_window_refresh");
-    _table.add_unique_constraint::<u64>("event_id", |row| &row.event_id);
+    let _table = client_cache
+        .get_or_make_table::<EventChannelWindowRefreshObservation>("event_channel_window_refresh");
 }
 
 #[doc(hidden)]
 pub(super) fn parse_table_update(
     raw_updates: __ws::v2::TableUpdate,
-) -> __sdk::Result<__sdk::TableUpdate<EventChannelWindowRefresh>> {
+) -> __sdk::Result<__sdk::TableUpdate<EventChannelWindowRefreshObservation>> {
     __sdk::TableUpdate::parse_table_update(raw_updates).map_err(|e| {
-        __sdk::InternalError::failed_parse("TableUpdate<EventChannelWindowRefresh>", "TableUpdate")
-            .with_cause(e)
-            .into()
+        __sdk::InternalError::failed_parse(
+            "TableUpdate<EventChannelWindowRefreshObservation>",
+            "TableUpdate",
+        )
+        .with_cause(e)
+        .into()
     })
 }
 
 #[allow(non_camel_case_types)]
-/// Extension trait for query builder access to the table `EventChannelWindowRefresh`.
+/// Extension trait for query builder access to the table `EventChannelWindowRefreshObservation`.
 ///
 /// Implemented for [`__sdk::QueryTableAccessor`].
 pub trait event_channel_window_refreshQueryTableAccess {
     #[allow(non_snake_case)]
-    /// Get a query builder for the table `EventChannelWindowRefresh`.
+    /// Get a query builder for the table `EventChannelWindowRefreshObservation`.
     fn event_channel_window_refresh(
         &self,
-    ) -> __sdk::__query_builder::Table<EventChannelWindowRefresh>;
+    ) -> __sdk::__query_builder::Table<EventChannelWindowRefreshObservation>;
 }
 
 impl event_channel_window_refreshQueryTableAccess for __sdk::QueryTableAccessor {
     fn event_channel_window_refresh(
         &self,
-    ) -> __sdk::__query_builder::Table<EventChannelWindowRefresh> {
+    ) -> __sdk::__query_builder::Table<EventChannelWindowRefreshObservation> {
         __sdk::__query_builder::Table::new("event_channel_window_refresh")
     }
 }

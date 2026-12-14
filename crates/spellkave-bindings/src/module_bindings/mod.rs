@@ -273,6 +273,7 @@ pub mod evaluation_provenance_status_type;
 pub mod evaluation_provenance_table;
 pub mod evaluation_provenance_type;
 pub mod evaluation_stochastic_draw_type;
+pub mod event_action_recharge_fired_observation_type;
 pub mod event_action_recharge_fired_table;
 pub mod event_action_recharge_fired_type;
 pub mod event_actor_body_swapped_table;
@@ -281,10 +282,13 @@ pub mod event_apply_consequence_table;
 pub mod event_apply_consequence_type;
 pub mod event_autonomy_job_table;
 pub mod event_autonomy_job_type;
+pub mod event_boundary_fired_observation_type;
 pub mod event_boundary_fired_table;
 pub mod event_boundary_fired_type;
+pub mod event_channel_spend_observation_type;
 pub mod event_channel_spend_table;
 pub mod event_channel_spend_type;
+pub mod event_channel_window_refresh_observation_type;
 pub mod event_channel_window_refresh_table;
 pub mod event_channel_window_refresh_type;
 pub mod event_condition_delta_table;
@@ -293,6 +297,7 @@ pub mod event_create_entity_table;
 pub mod event_create_entity_type;
 pub mod event_deferral_closed_table;
 pub mod event_deferral_closed_type;
+pub mod event_frame_observation_type;
 pub mod event_frame_table;
 pub mod event_frame_type;
 pub mod event_kind_type;
@@ -304,18 +309,23 @@ pub mod event_react_table;
 pub mod event_react_type;
 pub mod event_resource_delta_table;
 pub mod event_resource_delta_type;
+pub mod event_session_close_observation_type;
 pub mod event_session_close_table;
 pub mod event_session_close_type;
+pub mod event_session_move_observation_type;
 pub mod event_session_move_table;
 pub mod event_session_move_type;
+pub mod event_session_open_observation_type;
 pub mod event_session_open_table;
 pub mod event_session_open_type;
 pub mod event_spawn_entity_definition_table;
 pub mod event_spawn_entity_definition_type;
 pub mod event_steering_table;
 pub mod event_steering_type;
+pub mod event_turn_end_observation_type;
 pub mod event_turn_end_table;
 pub mod event_turn_end_type;
+pub mod event_turn_start_observation_type;
 pub mod event_turn_start_table;
 pub mod event_turn_start_type;
 pub mod export_hash_entry_type;
@@ -959,6 +969,7 @@ pub use evaluation_provenance_status_type::EvaluationProvenanceStatus;
 pub use evaluation_provenance_table::*;
 pub use evaluation_provenance_type::EvaluationProvenance;
 pub use evaluation_stochastic_draw_type::EvaluationStochasticDraw;
+pub use event_action_recharge_fired_observation_type::EventActionRechargeFiredObservation;
 pub use event_action_recharge_fired_table::*;
 pub use event_action_recharge_fired_type::EventActionRechargeFired;
 pub use event_actor_body_swapped_table::*;
@@ -967,10 +978,13 @@ pub use event_apply_consequence_table::*;
 pub use event_apply_consequence_type::EventApplyConsequence;
 pub use event_autonomy_job_table::*;
 pub use event_autonomy_job_type::EventAutonomyJob;
+pub use event_boundary_fired_observation_type::EventBoundaryFiredObservation;
 pub use event_boundary_fired_table::*;
 pub use event_boundary_fired_type::EventBoundaryFired;
+pub use event_channel_spend_observation_type::EventChannelSpendObservation;
 pub use event_channel_spend_table::*;
 pub use event_channel_spend_type::EventChannelSpend;
+pub use event_channel_window_refresh_observation_type::EventChannelWindowRefreshObservation;
 pub use event_channel_window_refresh_table::*;
 pub use event_channel_window_refresh_type::EventChannelWindowRefresh;
 pub use event_condition_delta_table::*;
@@ -979,6 +993,7 @@ pub use event_create_entity_table::*;
 pub use event_create_entity_type::EventCreateEntity;
 pub use event_deferral_closed_table::*;
 pub use event_deferral_closed_type::EventDeferralClosed;
+pub use event_frame_observation_type::EventFrameObservation;
 pub use event_frame_table::*;
 pub use event_frame_type::EventFrame;
 pub use event_kind_type::EventKind;
@@ -990,18 +1005,23 @@ pub use event_react_table::*;
 pub use event_react_type::EventReact;
 pub use event_resource_delta_table::*;
 pub use event_resource_delta_type::EventResourceDelta;
+pub use event_session_close_observation_type::EventSessionCloseObservation;
 pub use event_session_close_table::*;
 pub use event_session_close_type::EventSessionClose;
+pub use event_session_move_observation_type::EventSessionMoveObservation;
 pub use event_session_move_table::*;
 pub use event_session_move_type::EventSessionMove;
+pub use event_session_open_observation_type::EventSessionOpenObservation;
 pub use event_session_open_table::*;
 pub use event_session_open_type::EventSessionOpen;
 pub use event_spawn_entity_definition_table::*;
 pub use event_spawn_entity_definition_type::EventSpawnEntityDefinition;
 pub use event_steering_table::*;
 pub use event_steering_type::EventSteering;
+pub use event_turn_end_observation_type::EventTurnEndObservation;
 pub use event_turn_end_table::*;
 pub use event_turn_end_type::EventTurnEnd;
+pub use event_turn_start_observation_type::EventTurnStartObservation;
 pub use event_turn_start_table::*;
 pub use event_turn_start_type::EventTurnStart;
 pub use export_hash_entry_type::ExportHashEntry;
@@ -3276,28 +3296,28 @@ pub struct DbUpdate {
     entity_tag_coverage: __sdk::TableUpdate<RuntimeTagCoverage>,
     equipment_slot_definition: __sdk::TableUpdate<EquipmentSlotDefinition>,
     evaluation_provenance: __sdk::TableUpdate<EvaluationProvenance>,
-    event_action_recharge_fired: __sdk::TableUpdate<EventActionRechargeFired>,
+    event_action_recharge_fired: __sdk::TableUpdate<EventActionRechargeFiredObservation>,
     event_actor_body_swapped: __sdk::TableUpdate<EventActorBodySwapped>,
     event_apply_consequence: __sdk::TableUpdate<EventApplyConsequence>,
     event_autonomy_job: __sdk::TableUpdate<EventAutonomyJob>,
-    event_boundary_fired: __sdk::TableUpdate<EventBoundaryFired>,
-    event_channel_spend: __sdk::TableUpdate<EventChannelSpend>,
-    event_channel_window_refresh: __sdk::TableUpdate<EventChannelWindowRefresh>,
+    event_boundary_fired: __sdk::TableUpdate<EventBoundaryFiredObservation>,
+    event_channel_spend: __sdk::TableUpdate<EventChannelSpendObservation>,
+    event_channel_window_refresh: __sdk::TableUpdate<EventChannelWindowRefreshObservation>,
     event_condition_delta: __sdk::TableUpdate<EventConditionDelta>,
     event_create_entity: __sdk::TableUpdate<EventCreateEntity>,
     event_deferral_closed: __sdk::TableUpdate<EventDeferralClosed>,
-    event_frame: __sdk::TableUpdate<EventFrame>,
+    event_frame: __sdk::TableUpdate<EventFrameObservation>,
     event_manifest_applied: __sdk::TableUpdate<EventManifestApplied>,
     event_pace_time: __sdk::TableUpdate<EventPaceTime>,
     event_react: __sdk::TableUpdate<EventReact>,
     event_resource_delta: __sdk::TableUpdate<EventResourceDelta>,
-    event_session_close: __sdk::TableUpdate<EventSessionClose>,
-    event_session_move: __sdk::TableUpdate<EventSessionMove>,
-    event_session_open: __sdk::TableUpdate<EventSessionOpen>,
+    event_session_close: __sdk::TableUpdate<EventSessionCloseObservation>,
+    event_session_move: __sdk::TableUpdate<EventSessionMoveObservation>,
+    event_session_open: __sdk::TableUpdate<EventSessionOpenObservation>,
     event_spawn_entity_definition: __sdk::TableUpdate<EventSpawnEntityDefinition>,
     event_steering: __sdk::TableUpdate<SteeringEventObservation>,
-    event_turn_end: __sdk::TableUpdate<EventTurnEnd>,
-    event_turn_start: __sdk::TableUpdate<EventTurnStart>,
+    event_turn_end: __sdk::TableUpdate<EventTurnEndObservation>,
+    event_turn_start: __sdk::TableUpdate<EventTurnStartObservation>,
     extent_kind_definition: __sdk::TableUpdate<ExtentKindDefinition>,
     grant_inventory: __sdk::TableUpdate<GrantInventory>,
     hosted_service_identity: __sdk::TableUpdate<HostedServiceIdentity>,
@@ -4403,51 +4423,6 @@ impl __sdk::DbUpdate for DbUpdate {
                 &self.equipment_slot_definition,
             )
             .with_updates_by_pk(|row| &row.slot_id);
-        diff.event_action_recharge_fired = cache
-            .apply_diff_to_table::<EventActionRechargeFired>(
-                "event_action_recharge_fired",
-                &self.event_action_recharge_fired,
-            )
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_boundary_fired = cache
-            .apply_diff_to_table::<EventBoundaryFired>(
-                "event_boundary_fired",
-                &self.event_boundary_fired,
-            )
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_channel_spend = cache
-            .apply_diff_to_table::<EventChannelSpend>(
-                "event_channel_spend",
-                &self.event_channel_spend,
-            )
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_channel_window_refresh = cache
-            .apply_diff_to_table::<EventChannelWindowRefresh>(
-                "event_channel_window_refresh",
-                &self.event_channel_window_refresh,
-            )
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_frame = cache
-            .apply_diff_to_table::<EventFrame>("event_frame", &self.event_frame)
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_session_close = cache
-            .apply_diff_to_table::<EventSessionClose>(
-                "event_session_close",
-                &self.event_session_close,
-            )
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_session_move = cache
-            .apply_diff_to_table::<EventSessionMove>("event_session_move", &self.event_session_move)
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_session_open = cache
-            .apply_diff_to_table::<EventSessionOpen>("event_session_open", &self.event_session_open)
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_turn_end = cache
-            .apply_diff_to_table::<EventTurnEnd>("event_turn_end", &self.event_turn_end)
-            .with_updates_by_pk(|row| &row.event_id);
-        diff.event_turn_start = cache
-            .apply_diff_to_table::<EventTurnStart>("event_turn_start", &self.event_turn_start)
-            .with_updates_by_pk(|row| &row.event_id);
         diff.extent_kind_definition = cache
             .apply_diff_to_table::<ExtentKindDefinition>(
                 "extent_kind_definition",
@@ -4854,6 +4829,11 @@ impl __sdk::DbUpdate for DbUpdate {
             "evaluation_provenance",
             &self.evaluation_provenance,
         );
+        diff.event_action_recharge_fired = cache
+            .apply_diff_to_table::<EventActionRechargeFiredObservation>(
+                "event_action_recharge_fired",
+                &self.event_action_recharge_fired,
+            );
         diff.event_actor_body_swapped = cache.apply_diff_to_table::<EventActorBodySwapped>(
             "event_actor_body_swapped",
             &self.event_actor_body_swapped,
@@ -4865,6 +4845,19 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.event_autonomy_job = cache
             .apply_diff_to_table::<EventAutonomyJob>("event_autonomy_job", &self.event_autonomy_job)
             .with_updates_by_pk(|row| &row.event_id);
+        diff.event_boundary_fired = cache.apply_diff_to_table::<EventBoundaryFiredObservation>(
+            "event_boundary_fired",
+            &self.event_boundary_fired,
+        );
+        diff.event_channel_spend = cache.apply_diff_to_table::<EventChannelSpendObservation>(
+            "event_channel_spend",
+            &self.event_channel_spend,
+        );
+        diff.event_channel_window_refresh = cache
+            .apply_diff_to_table::<EventChannelWindowRefreshObservation>(
+                "event_channel_window_refresh",
+                &self.event_channel_window_refresh,
+            );
         diff.event_condition_delta = cache.apply_diff_to_table::<EventConditionDelta>(
             "event_condition_delta",
             &self.event_condition_delta,
@@ -4877,6 +4870,8 @@ impl __sdk::DbUpdate for DbUpdate {
             "event_deferral_closed",
             &self.event_deferral_closed,
         );
+        diff.event_frame =
+            cache.apply_diff_to_table::<EventFrameObservation>("event_frame", &self.event_frame);
         diff.event_manifest_applied = cache
             .apply_diff_to_table::<EventManifestApplied>(
                 "event_manifest_applied",
@@ -4891,6 +4886,18 @@ impl __sdk::DbUpdate for DbUpdate {
             "event_resource_delta",
             &self.event_resource_delta,
         );
+        diff.event_session_close = cache.apply_diff_to_table::<EventSessionCloseObservation>(
+            "event_session_close",
+            &self.event_session_close,
+        );
+        diff.event_session_move = cache.apply_diff_to_table::<EventSessionMoveObservation>(
+            "event_session_move",
+            &self.event_session_move,
+        );
+        diff.event_session_open = cache.apply_diff_to_table::<EventSessionOpenObservation>(
+            "event_session_open",
+            &self.event_session_open,
+        );
         diff.event_spawn_entity_definition = cache
             .apply_diff_to_table::<EventSpawnEntityDefinition>(
                 "event_spawn_entity_definition",
@@ -4899,6 +4906,12 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.event_steering = cache.apply_diff_to_table::<SteeringEventObservation>(
             "event_steering",
             &self.event_steering,
+        );
+        diff.event_turn_end = cache
+            .apply_diff_to_table::<EventTurnEndObservation>("event_turn_end", &self.event_turn_end);
+        diff.event_turn_start = cache.apply_diff_to_table::<EventTurnStartObservation>(
+            "event_turn_start",
+            &self.event_turn_start,
         );
         diff.grant_inventory =
             cache.apply_diff_to_table::<GrantInventory>("grant_inventory", &self.grant_inventory);
@@ -6571,28 +6584,28 @@ pub struct AppliedDiff<'r> {
     entity_tag_coverage: __sdk::TableAppliedDiff<'r, RuntimeTagCoverage>,
     equipment_slot_definition: __sdk::TableAppliedDiff<'r, EquipmentSlotDefinition>,
     evaluation_provenance: __sdk::TableAppliedDiff<'r, EvaluationProvenance>,
-    event_action_recharge_fired: __sdk::TableAppliedDiff<'r, EventActionRechargeFired>,
+    event_action_recharge_fired: __sdk::TableAppliedDiff<'r, EventActionRechargeFiredObservation>,
     event_actor_body_swapped: __sdk::TableAppliedDiff<'r, EventActorBodySwapped>,
     event_apply_consequence: __sdk::TableAppliedDiff<'r, EventApplyConsequence>,
     event_autonomy_job: __sdk::TableAppliedDiff<'r, EventAutonomyJob>,
-    event_boundary_fired: __sdk::TableAppliedDiff<'r, EventBoundaryFired>,
-    event_channel_spend: __sdk::TableAppliedDiff<'r, EventChannelSpend>,
-    event_channel_window_refresh: __sdk::TableAppliedDiff<'r, EventChannelWindowRefresh>,
+    event_boundary_fired: __sdk::TableAppliedDiff<'r, EventBoundaryFiredObservation>,
+    event_channel_spend: __sdk::TableAppliedDiff<'r, EventChannelSpendObservation>,
+    event_channel_window_refresh: __sdk::TableAppliedDiff<'r, EventChannelWindowRefreshObservation>,
     event_condition_delta: __sdk::TableAppliedDiff<'r, EventConditionDelta>,
     event_create_entity: __sdk::TableAppliedDiff<'r, EventCreateEntity>,
     event_deferral_closed: __sdk::TableAppliedDiff<'r, EventDeferralClosed>,
-    event_frame: __sdk::TableAppliedDiff<'r, EventFrame>,
+    event_frame: __sdk::TableAppliedDiff<'r, EventFrameObservation>,
     event_manifest_applied: __sdk::TableAppliedDiff<'r, EventManifestApplied>,
     event_pace_time: __sdk::TableAppliedDiff<'r, EventPaceTime>,
     event_react: __sdk::TableAppliedDiff<'r, EventReact>,
     event_resource_delta: __sdk::TableAppliedDiff<'r, EventResourceDelta>,
-    event_session_close: __sdk::TableAppliedDiff<'r, EventSessionClose>,
-    event_session_move: __sdk::TableAppliedDiff<'r, EventSessionMove>,
-    event_session_open: __sdk::TableAppliedDiff<'r, EventSessionOpen>,
+    event_session_close: __sdk::TableAppliedDiff<'r, EventSessionCloseObservation>,
+    event_session_move: __sdk::TableAppliedDiff<'r, EventSessionMoveObservation>,
+    event_session_open: __sdk::TableAppliedDiff<'r, EventSessionOpenObservation>,
     event_spawn_entity_definition: __sdk::TableAppliedDiff<'r, EventSpawnEntityDefinition>,
     event_steering: __sdk::TableAppliedDiff<'r, SteeringEventObservation>,
-    event_turn_end: __sdk::TableAppliedDiff<'r, EventTurnEnd>,
-    event_turn_start: __sdk::TableAppliedDiff<'r, EventTurnStart>,
+    event_turn_end: __sdk::TableAppliedDiff<'r, EventTurnEndObservation>,
+    event_turn_start: __sdk::TableAppliedDiff<'r, EventTurnStartObservation>,
     extent_kind_definition: __sdk::TableAppliedDiff<'r, ExtentKindDefinition>,
     grant_inventory: __sdk::TableAppliedDiff<'r, GrantInventory>,
     hosted_service_identity: __sdk::TableAppliedDiff<'r, HostedServiceIdentity>,
@@ -7098,7 +7111,7 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.evaluation_provenance,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventActionRechargeFired>(
+        callbacks.invoke_table_row_callbacks::<EventActionRechargeFiredObservation>(
             "event_action_recharge_fired",
             &self.event_action_recharge_fired,
             event,
@@ -7118,17 +7131,17 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.event_autonomy_job,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventBoundaryFired>(
+        callbacks.invoke_table_row_callbacks::<EventBoundaryFiredObservation>(
             "event_boundary_fired",
             &self.event_boundary_fired,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventChannelSpend>(
+        callbacks.invoke_table_row_callbacks::<EventChannelSpendObservation>(
             "event_channel_spend",
             &self.event_channel_spend,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventChannelWindowRefresh>(
+        callbacks.invoke_table_row_callbacks::<EventChannelWindowRefreshObservation>(
             "event_channel_window_refresh",
             &self.event_channel_window_refresh,
             event,
@@ -7148,7 +7161,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.event_deferral_closed,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventFrame>("event_frame", &self.event_frame, event);
+        callbacks.invoke_table_row_callbacks::<EventFrameObservation>(
+            "event_frame",
+            &self.event_frame,
+            event,
+        );
         callbacks.invoke_table_row_callbacks::<EventManifestApplied>(
             "event_manifest_applied",
             &self.event_manifest_applied,
@@ -7165,17 +7182,17 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.event_resource_delta,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventSessionClose>(
+        callbacks.invoke_table_row_callbacks::<EventSessionCloseObservation>(
             "event_session_close",
             &self.event_session_close,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventSessionMove>(
+        callbacks.invoke_table_row_callbacks::<EventSessionMoveObservation>(
             "event_session_move",
             &self.event_session_move,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventSessionOpen>(
+        callbacks.invoke_table_row_callbacks::<EventSessionOpenObservation>(
             "event_session_open",
             &self.event_session_open,
             event,
@@ -7190,12 +7207,12 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.event_steering,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventTurnEnd>(
+        callbacks.invoke_table_row_callbacks::<EventTurnEndObservation>(
             "event_turn_end",
             &self.event_turn_end,
             event,
         );
-        callbacks.invoke_table_row_callbacks::<EventTurnStart>(
+        callbacks.invoke_table_row_callbacks::<EventTurnStartObservation>(
             "event_turn_start",
             &self.event_turn_start,
             event,

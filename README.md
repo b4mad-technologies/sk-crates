@@ -1,7 +1,7 @@
 # sk-crates
 
 The Rust crates of the Spellkave content language and the generated client
-bindings of the Spellkave world module, release 3.3.5. The Spellkave
+bindings of the Spellkave world module, release 4.0.0. The Spellkave
 server release writes this repository; do not send changes here.
 
 | Crate | What |
@@ -18,7 +18,7 @@ server release writes this repository; do not send changes here.
 Depend on a crate by the tag of its release:
 
 ```toml
-spellkave-validate = { git = "https://github.com/b4mad-technologies/sk-crates", tag = "v3.3.5" }
+spellkave-validate = { git = "https://github.com/b4mad-technologies/sk-crates", tag = "v4.0.0" }
 ```
 
 `packages/spellkave-mechanics/fixtures/core/` holds the core mechanics

@@ -2,7 +2,7 @@
 // WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 
 #![allow(unused, clippy::all)]
-use super::event_session_move_type::EventSessionMove;
+use super::event_session_move_observation_type::EventSessionMoveObservation;
 use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 /// Table handle for the table `event_session_move`.
@@ -14,7 +14,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 /// but to directly chain method calls,
 /// like `ctx.db.event_session_move().on_insert(...)`.
 pub struct EventSessionMoveTableHandle<'ctx> {
-    imp: __sdk::TableHandle<EventSessionMove>,
+    imp: __sdk::TableHandle<EventSessionMoveObservation>,
     ctx: std::marker::PhantomData<&'ctx super::RemoteTables>,
 }
 
@@ -22,7 +22,7 @@ pub struct EventSessionMoveTableHandle<'ctx> {
 pub struct EventSessionMoveTableAccessor;
 
 impl __sdk::TableAccessor<super::RemoteTables> for EventSessionMoveTableAccessor {
-    type Row = EventSessionMove;
+    type Row = EventSessionMoveObservation;
     type Handle<'db> = EventSessionMoveTableHandle<'db>;
 
     fn get<'db>(db: &'db super::RemoteTables) -> Self::Handle<'db> {
@@ -43,7 +43,9 @@ pub trait EventSessionMoveTableAccess {
 impl EventSessionMoveTableAccess for super::RemoteTables {
     fn event_session_move(&self) -> EventSessionMoveTableHandle<'_> {
         EventSessionMoveTableHandle {
-            imp: self.imp.get_table::<EventSessionMove>("event_session_move"),
+            imp: self
+                .imp
+                .get_table::<EventSessionMoveObservation>("event_session_move"),
             ctx: std::marker::PhantomData,
         }
     }
@@ -53,25 +55,25 @@ pub struct EventSessionMoveInsertCallbackId(__sdk::CallbackId);
 pub struct EventSessionMoveDeleteCallbackId(__sdk::CallbackId);
 
 impl<'ctx> __sdk::TableLike for EventSessionMoveTableHandle<'ctx> {
-    type Row = EventSessionMove;
+    type Row = EventSessionMoveObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventSessionMove> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventSessionMoveObservation> + '_ {
         self.imp.iter()
     }
 }
 
 impl<'ctx> __sdk::Table for EventSessionMoveTableHandle<'ctx> {
-    type Row = EventSessionMove;
+    type Row = EventSessionMoveObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventSessionMove> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventSessionMoveObservation> + '_ {
         self.imp.iter()
     }
 
@@ -132,97 +134,38 @@ impl<'ctx> __sdk::WithDelete for EventSessionMoveTableHandle<'ctx> {
     }
 }
 
-pub struct EventSessionMoveUpdateCallbackId(__sdk::CallbackId);
-
-impl<'ctx> __sdk::TableWithPrimaryKey for EventSessionMoveTableHandle<'ctx> {
-    type UpdateCallbackId = EventSessionMoveUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventSessionMoveUpdateCallbackId {
-        EventSessionMoveUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventSessionMoveUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-impl<'ctx> __sdk::WithUpdate for EventSessionMoveTableHandle<'ctx> {
-    type UpdateCallbackId = EventSessionMoveUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventSessionMoveUpdateCallbackId {
-        EventSessionMoveUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventSessionMoveUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-/// Access to the `event_id` unique index on the table `event_session_move`,
-/// which allows point queries on the field of the same name
-/// via the [`EventSessionMoveEventIdUnique::find`] method.
-///
-/// Users are encouraged not to explicitly reference this type,
-/// but to directly chain method calls,
-/// like `ctx.db.event_session_move().event_id().find(...)`.
-pub struct EventSessionMoveEventIdUnique<'ctx> {
-    imp: __sdk::UniqueConstraintHandle<EventSessionMove, u64>,
-    phantom: std::marker::PhantomData<&'ctx super::RemoteTables>,
-}
-
-impl<'ctx> EventSessionMoveTableHandle<'ctx> {
-    /// Get a handle on the `event_id` unique index on the table `event_session_move`.
-    pub fn event_id(&self) -> EventSessionMoveEventIdUnique<'ctx> {
-        EventSessionMoveEventIdUnique {
-            imp: self.imp.get_unique_constraint::<u64>("event_id"),
-            phantom: std::marker::PhantomData,
-        }
-    }
-}
-
-impl<'ctx> EventSessionMoveEventIdUnique<'ctx> {
-    /// Find the subscribed row whose `event_id` column value is equal to `col_val`,
-    /// if such a row is present in the client cache.
-    pub fn find(&self, col_val: &u64) -> Option<EventSessionMove> {
-        self.imp.find(col_val)
-    }
-}
-
 #[doc(hidden)]
 pub(super) fn register_table(client_cache: &mut __sdk::ClientCache<super::RemoteModule>) {
-    let _table = client_cache.get_or_make_table::<EventSessionMove>("event_session_move");
-    _table.add_unique_constraint::<u64>("event_id", |row| &row.event_id);
+    let _table =
+        client_cache.get_or_make_table::<EventSessionMoveObservation>("event_session_move");
 }
 
 #[doc(hidden)]
 pub(super) fn parse_table_update(
     raw_updates: __ws::v2::TableUpdate,
-) -> __sdk::Result<__sdk::TableUpdate<EventSessionMove>> {
+) -> __sdk::Result<__sdk::TableUpdate<EventSessionMoveObservation>> {
     __sdk::TableUpdate::parse_table_update(raw_updates).map_err(|e| {
-        __sdk::InternalError::failed_parse("TableUpdate<EventSessionMove>", "TableUpdate")
-            .with_cause(e)
-            .into()
+        __sdk::InternalError::failed_parse(
+            "TableUpdate<EventSessionMoveObservation>",
+            "TableUpdate",
+        )
+        .with_cause(e)
+        .into()
     })
 }
 
 #[allow(non_camel_case_types)]
-/// Extension trait for query builder access to the table `EventSessionMove`.
+/// Extension trait for query builder access to the table `EventSessionMoveObservation`.
 ///
 /// Implemented for [`__sdk::QueryTableAccessor`].
 pub trait event_session_moveQueryTableAccess {
     #[allow(non_snake_case)]
-    /// Get a query builder for the table `EventSessionMove`.
-    fn event_session_move(&self) -> __sdk::__query_builder::Table<EventSessionMove>;
+    /// Get a query builder for the table `EventSessionMoveObservation`.
+    fn event_session_move(&self) -> __sdk::__query_builder::Table<EventSessionMoveObservation>;
 }
 
 impl event_session_moveQueryTableAccess for __sdk::QueryTableAccessor {
-    fn event_session_move(&self) -> __sdk::__query_builder::Table<EventSessionMove> {
+    fn event_session_move(&self) -> __sdk::__query_builder::Table<EventSessionMoveObservation> {
         __sdk::__query_builder::Table::new("event_session_move")
     }
 }

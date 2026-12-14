@@ -2,7 +2,7 @@
 // WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 
 #![allow(unused, clippy::all)]
-use super::event_turn_start_type::EventTurnStart;
+use super::event_turn_start_observation_type::EventTurnStartObservation;
 use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 /// Table handle for the table `event_turn_start`.
@@ -14,7 +14,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 /// but to directly chain method calls,
 /// like `ctx.db.event_turn_start().on_insert(...)`.
 pub struct EventTurnStartTableHandle<'ctx> {
-    imp: __sdk::TableHandle<EventTurnStart>,
+    imp: __sdk::TableHandle<EventTurnStartObservation>,
     ctx: std::marker::PhantomData<&'ctx super::RemoteTables>,
 }
 
@@ -22,7 +22,7 @@ pub struct EventTurnStartTableHandle<'ctx> {
 pub struct EventTurnStartTableAccessor;
 
 impl __sdk::TableAccessor<super::RemoteTables> for EventTurnStartTableAccessor {
-    type Row = EventTurnStart;
+    type Row = EventTurnStartObservation;
     type Handle<'db> = EventTurnStartTableHandle<'db>;
 
     fn get<'db>(db: &'db super::RemoteTables) -> Self::Handle<'db> {
@@ -43,7 +43,9 @@ pub trait EventTurnStartTableAccess {
 impl EventTurnStartTableAccess for super::RemoteTables {
     fn event_turn_start(&self) -> EventTurnStartTableHandle<'_> {
         EventTurnStartTableHandle {
-            imp: self.imp.get_table::<EventTurnStart>("event_turn_start"),
+            imp: self
+                .imp
+                .get_table::<EventTurnStartObservation>("event_turn_start"),
             ctx: std::marker::PhantomData,
         }
     }
@@ -53,25 +55,25 @@ pub struct EventTurnStartInsertCallbackId(__sdk::CallbackId);
 pub struct EventTurnStartDeleteCallbackId(__sdk::CallbackId);
 
 impl<'ctx> __sdk::TableLike for EventTurnStartTableHandle<'ctx> {
-    type Row = EventTurnStart;
+    type Row = EventTurnStartObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventTurnStart> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventTurnStartObservation> + '_ {
         self.imp.iter()
     }
 }
 
 impl<'ctx> __sdk::Table for EventTurnStartTableHandle<'ctx> {
-    type Row = EventTurnStart;
+    type Row = EventTurnStartObservation;
     type EventContext = super::EventContext;
 
     fn count(&self) -> u64 {
         self.imp.count()
     }
-    fn iter(&self) -> impl Iterator<Item = EventTurnStart> + '_ {
+    fn iter(&self) -> impl Iterator<Item = EventTurnStartObservation> + '_ {
         self.imp.iter()
     }
 
@@ -132,97 +134,34 @@ impl<'ctx> __sdk::WithDelete for EventTurnStartTableHandle<'ctx> {
     }
 }
 
-pub struct EventTurnStartUpdateCallbackId(__sdk::CallbackId);
-
-impl<'ctx> __sdk::TableWithPrimaryKey for EventTurnStartTableHandle<'ctx> {
-    type UpdateCallbackId = EventTurnStartUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventTurnStartUpdateCallbackId {
-        EventTurnStartUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventTurnStartUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-impl<'ctx> __sdk::WithUpdate for EventTurnStartTableHandle<'ctx> {
-    type UpdateCallbackId = EventTurnStartUpdateCallbackId;
-
-    fn on_update(
-        &self,
-        callback: impl FnMut(&Self::EventContext, &Self::Row, &Self::Row) + Send + 'static,
-    ) -> EventTurnStartUpdateCallbackId {
-        EventTurnStartUpdateCallbackId(self.imp.on_update(Box::new(callback)))
-    }
-
-    fn remove_on_update(&self, callback: EventTurnStartUpdateCallbackId) {
-        self.imp.remove_on_update(callback.0)
-    }
-}
-
-/// Access to the `event_id` unique index on the table `event_turn_start`,
-/// which allows point queries on the field of the same name
-/// via the [`EventTurnStartEventIdUnique::find`] method.
-///
-/// Users are encouraged not to explicitly reference this type,
-/// but to directly chain method calls,
-/// like `ctx.db.event_turn_start().event_id().find(...)`.
-pub struct EventTurnStartEventIdUnique<'ctx> {
-    imp: __sdk::UniqueConstraintHandle<EventTurnStart, u64>,
-    phantom: std::marker::PhantomData<&'ctx super::RemoteTables>,
-}
-
-impl<'ctx> EventTurnStartTableHandle<'ctx> {
-    /// Get a handle on the `event_id` unique index on the table `event_turn_start`.
-    pub fn event_id(&self) -> EventTurnStartEventIdUnique<'ctx> {
-        EventTurnStartEventIdUnique {
-            imp: self.imp.get_unique_constraint::<u64>("event_id"),
-            phantom: std::marker::PhantomData,
-        }
-    }
-}
-
-impl<'ctx> EventTurnStartEventIdUnique<'ctx> {
-    /// Find the subscribed row whose `event_id` column value is equal to `col_val`,
-    /// if such a row is present in the client cache.
-    pub fn find(&self, col_val: &u64) -> Option<EventTurnStart> {
-        self.imp.find(col_val)
-    }
-}
-
 #[doc(hidden)]
 pub(super) fn register_table(client_cache: &mut __sdk::ClientCache<super::RemoteModule>) {
-    let _table = client_cache.get_or_make_table::<EventTurnStart>("event_turn_start");
-    _table.add_unique_constraint::<u64>("event_id", |row| &row.event_id);
+    let _table = client_cache.get_or_make_table::<EventTurnStartObservation>("event_turn_start");
 }
 
 #[doc(hidden)]
 pub(super) fn parse_table_update(
     raw_updates: __ws::v2::TableUpdate,
-) -> __sdk::Result<__sdk::TableUpdate<EventTurnStart>> {
+) -> __sdk::Result<__sdk::TableUpdate<EventTurnStartObservation>> {
     __sdk::TableUpdate::parse_table_update(raw_updates).map_err(|e| {
-        __sdk::InternalError::failed_parse("TableUpdate<EventTurnStart>", "TableUpdate")
+        __sdk::InternalError::failed_parse("TableUpdate<EventTurnStartObservation>", "TableUpdate")
             .with_cause(e)
             .into()
     })
 }
 
 #[allow(non_camel_case_types)]
-/// Extension trait for query builder access to the table `EventTurnStart`.
+/// Extension trait for query builder access to the table `EventTurnStartObservation`.
 ///
 /// Implemented for [`__sdk::QueryTableAccessor`].
 pub trait event_turn_startQueryTableAccess {
     #[allow(non_snake_case)]
-    /// Get a query builder for the table `EventTurnStart`.
-    fn event_turn_start(&self) -> __sdk::__query_builder::Table<EventTurnStart>;
+    /// Get a query builder for the table `EventTurnStartObservation`.
+    fn event_turn_start(&self) -> __sdk::__query_builder::Table<EventTurnStartObservation>;
 }
 
 impl event_turn_startQueryTableAccess for __sdk::QueryTableAccessor {
-    fn event_turn_start(&self) -> __sdk::__query_builder::Table<EventTurnStart> {
+    fn event_turn_start(&self) -> __sdk::__query_builder::Table<EventTurnStartObservation> {
         __sdk::__query_builder::Table::new("event_turn_start")
     }
 }
