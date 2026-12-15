@@ -363,6 +363,24 @@ pub(crate) fn with_subject(error: String, subject: impl std::fmt::Display) -> St
     }
 }
 
+/// Shared wording for direct world-maintenance refusals, including unowned worlds.
+pub(crate) const WORLD_ADMIN_REQUIREMENT: &str = "the publisher identity or assigned world owner";
+
+/// Encode the result of the live world-admin predicate without importing its context.
+pub(crate) fn require_world_admin(
+    admitted: bool,
+    reducer: &str,
+    sender: impl std::fmt::Display,
+) -> Result<(), String> {
+    if admitted {
+        Ok(())
+    } else {
+        Err(format!(
+            "{AUTH_DIRECT_CODE}: {reducer} requires {WORLD_ADMIN_REQUIREMENT}; sender {sender}"
+        ))
+    }
+}
+
 #[cfg(test)]
 mod subject_tests {
     use super::with_subject;

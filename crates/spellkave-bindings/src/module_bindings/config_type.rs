@@ -22,6 +22,8 @@ pub struct Config {
     pub applyset_ownership_index_ready: bool,
     pub max_seats_per_identity: u32,
     pub world_slug: String,
+    pub reset_count: u64,
+    pub last_reset_at: Option<__sdk::Timestamp>,
 }
 
 impl __sdk::InModule for Config {
@@ -47,6 +49,8 @@ pub struct ConfigCols {
     pub applyset_ownership_index_ready: __sdk::__query_builder::Col<Config, bool>,
     pub max_seats_per_identity: __sdk::__query_builder::Col<Config, u32>,
     pub world_slug: __sdk::__query_builder::Col<Config, String>,
+    pub reset_count: __sdk::__query_builder::Col<Config, u64>,
+    pub last_reset_at: __sdk::__query_builder::Col<Config, Option<__sdk::Timestamp>>,
 }
 
 impl __sdk::__query_builder::HasCols for Config {
@@ -95,6 +99,8 @@ impl __sdk::__query_builder::HasCols for Config {
                 "max_seats_per_identity",
             ),
             world_slug: __sdk::__query_builder::Col::new(table_name, "world_slug"),
+            reset_count: __sdk::__query_builder::Col::new(table_name, "reset_count"),
+            last_reset_at: __sdk::__query_builder::Col::new(table_name, "last_reset_at"),
         }
     }
 }

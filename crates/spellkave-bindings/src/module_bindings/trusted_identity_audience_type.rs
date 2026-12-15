@@ -8,6 +8,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 #[sats(crate = __lib)]
 pub struct TrustedIdentityAudience {
     pub audience: String,
+    pub required_client_id: Option<String>,
 }
 
 impl __sdk::InModule for TrustedIdentityAudience {
@@ -19,6 +20,7 @@ impl __sdk::InModule for TrustedIdentityAudience {
 /// Provides typed access to columns for query building.
 pub struct TrustedIdentityAudienceCols {
     pub audience: __sdk::__query_builder::Col<TrustedIdentityAudience, String>,
+    pub required_client_id: __sdk::__query_builder::Col<TrustedIdentityAudience, Option<String>>,
 }
 
 impl __sdk::__query_builder::HasCols for TrustedIdentityAudience {
@@ -26,6 +28,7 @@ impl __sdk::__query_builder::HasCols for TrustedIdentityAudience {
     fn cols(table_name: &'static str) -> Self::Cols {
         TrustedIdentityAudienceCols {
             audience: __sdk::__query_builder::Col::new(table_name, "audience"),
+            required_client_id: __sdk::__query_builder::Col::new(table_name, "required_client_id"),
         }
     }
 }

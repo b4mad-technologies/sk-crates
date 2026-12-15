@@ -560,6 +560,7 @@ pub mod r_claim_actor_reducer;
 pub mod r_classify_independent_autonomy_job_reducer;
 pub mod r_clear_identity_role_connections_for_reducer;
 pub mod r_clear_identity_role_connections_reducer;
+pub mod r_clear_world_owner_reducer;
 pub mod r_enable_hosted_identity_reducer;
 pub mod r_export_manifest_reducer;
 pub mod r_inscribe_trace_reducer;
@@ -576,6 +577,7 @@ pub mod r_release_claim_reducer;
 pub mod r_release_driver_reducer;
 pub mod r_remove_hosted_service_identity_reducer;
 pub mod r_remove_identity_role_rule_reducer;
+pub mod r_reset_world_reducer;
 pub mod r_return_npc_control_reducer;
 pub mod r_revoke_seat_reducer;
 pub mod r_sense_reducer;
@@ -583,7 +585,9 @@ pub mod r_session_close_reducer;
 pub mod r_session_move_reducer;
 pub mod r_session_open_reducer;
 pub mod r_set_identity_role_rule_reducer;
+pub mod r_set_world_owner_reducer;
 pub mod r_take_npc_control_reducer;
+pub mod r_trust_identity_audience_for_client_reducer;
 pub mod r_trust_identity_audience_reducer;
 pub mod r_trust_identity_issuer_reducer;
 pub mod r_untrust_identity_audience_reducer;
@@ -697,6 +701,8 @@ pub mod world_event_table;
 pub mod world_event_type;
 pub mod world_identity_policy_table;
 pub mod world_identity_policy_type;
+pub mod world_owner_table;
+pub mod world_owner_type;
 pub mod world_tick_timer_table;
 pub mod world_tick_timer_type;
 pub mod world_time_table;
@@ -1256,6 +1262,7 @@ pub use r_claim_actor_reducer::r_claim_actor;
 pub use r_classify_independent_autonomy_job_reducer::r_classify_independent_autonomy_job;
 pub use r_clear_identity_role_connections_for_reducer::r_clear_identity_role_connections_for;
 pub use r_clear_identity_role_connections_reducer::r_clear_identity_role_connections;
+pub use r_clear_world_owner_reducer::r_clear_world_owner;
 pub use r_enable_hosted_identity_reducer::r_enable_hosted_identity;
 pub use r_export_manifest_reducer::r_export_manifest;
 pub use r_inscribe_trace_reducer::r_inscribe_trace;
@@ -1272,6 +1279,7 @@ pub use r_release_claim_reducer::r_release_claim;
 pub use r_release_driver_reducer::r_release_driver;
 pub use r_remove_hosted_service_identity_reducer::r_remove_hosted_service_identity;
 pub use r_remove_identity_role_rule_reducer::r_remove_identity_role_rule;
+pub use r_reset_world_reducer::r_reset_world;
 pub use r_return_npc_control_reducer::r_return_npc_control;
 pub use r_revoke_seat_reducer::r_revoke_seat;
 pub use r_sense_reducer::r_sense;
@@ -1279,7 +1287,9 @@ pub use r_session_close_reducer::r_session_close;
 pub use r_session_move_reducer::r_session_move;
 pub use r_session_open_reducer::r_session_open;
 pub use r_set_identity_role_rule_reducer::r_set_identity_role_rule;
+pub use r_set_world_owner_reducer::r_set_world_owner;
 pub use r_take_npc_control_reducer::r_take_npc_control;
+pub use r_trust_identity_audience_for_client_reducer::r_trust_identity_audience_for_client;
 pub use r_trust_identity_audience_reducer::r_trust_identity_audience;
 pub use r_trust_identity_issuer_reducer::r_trust_identity_issuer;
 pub use r_untrust_identity_audience_reducer::r_untrust_identity_audience;
@@ -1393,6 +1403,8 @@ pub use world_event_table::*;
 pub use world_event_type::WorldEvent;
 pub use world_identity_policy_table::*;
 pub use world_identity_policy_type::WorldIdentityPolicy;
+pub use world_owner_table::*;
+pub use world_owner_type::WorldOwner;
 pub use world_tick_timer_table::*;
 pub use world_tick_timer_type::WorldTickTimer;
 pub use world_time_table::*;
@@ -1770,6 +1782,7 @@ pub enum Reducer {
     RClearIdentityRoleConnectionsFor {
         identity: __sdk::Identity,
     },
+    RClearWorldOwner,
     REnableHostedIdentity,
     RExportManifest {
         bundle_id: String,
@@ -1842,6 +1855,7 @@ pub enum Reducer {
     RRemoveIdentityRoleRule {
         rule_id: String,
     },
+    RResetWorld,
     RReturnNpcControl {
         actor_id: u64,
         expected_generation: u64,
@@ -1885,6 +1899,10 @@ pub enum Reducer {
         extent_kind_ref: String,
         extent_ref: String,
     },
+    RSetWorldOwner {
+        issuer: String,
+        subject: String,
+    },
     RTakeNpcControl {
         presence_actor_id: u64,
         actor_id: u64,
@@ -1895,6 +1913,10 @@ pub enum Reducer {
     },
     RTrustIdentityAudience {
         audience: String,
+    },
+    RTrustIdentityAudienceForClient {
+        audience: String,
+        client_id: String,
     },
     RTrustIdentityIssuer {
         issuer: String,
@@ -2075,6 +2097,7 @@ impl __sdk::Reducer for Reducer {
             Reducer::RClearIdentityRoleConnectionsFor { .. } => {
                 "r_clear_identity_role_connections_for"
             }
+            Reducer::RClearWorldOwner => "r_clear_world_owner",
             Reducer::REnableHostedIdentity => "r_enable_hosted_identity",
             Reducer::RExportManifest { .. } => "r_export_manifest",
             Reducer::RInscribeTrace { .. } => "r_inscribe_trace",
@@ -2091,6 +2114,7 @@ impl __sdk::Reducer for Reducer {
             Reducer::RReleaseDriver { .. } => "r_release_driver",
             Reducer::RRemoveHostedServiceIdentity { .. } => "r_remove_hosted_service_identity",
             Reducer::RRemoveIdentityRoleRule { .. } => "r_remove_identity_role_rule",
+            Reducer::RResetWorld => "r_reset_world",
             Reducer::RReturnNpcControl { .. } => "r_return_npc_control",
             Reducer::RRevokeSeat { .. } => "r_revoke_seat",
             Reducer::RSense { .. } => "r_sense",
@@ -2098,8 +2122,12 @@ impl __sdk::Reducer for Reducer {
             Reducer::RSessionMove { .. } => "r_session_move",
             Reducer::RSessionOpen { .. } => "r_session_open",
             Reducer::RSetIdentityRoleRule { .. } => "r_set_identity_role_rule",
+            Reducer::RSetWorldOwner { .. } => "r_set_world_owner",
             Reducer::RTakeNpcControl { .. } => "r_take_npc_control",
             Reducer::RTrustIdentityAudience { .. } => "r_trust_identity_audience",
+            Reducer::RTrustIdentityAudienceForClient { .. } => {
+                "r_trust_identity_audience_for_client"
+            }
             Reducer::RTrustIdentityIssuer { .. } => "r_trust_identity_issuer",
             Reducer::RUntrustIdentityAudience { .. } => "r_untrust_identity_audience",
             Reducer::RUntrustIdentityIssuer { .. } => "r_untrust_identity_issuer",
@@ -2804,7 +2832,9 @@ Reducer::RClearIdentityRoleConnectionsFor{
 }             => __sats::bsatn::to_vec(&r_clear_identity_role_connections_for_reducer::RClearIdentityRoleConnectionsForArgs {
                 identity: identity.clone(),
 }),
-            Reducer::REnableHostedIdentity => __sats::bsatn::to_vec(&r_enable_hosted_identity_reducer::REnableHostedIdentityArgs {
+            Reducer::RClearWorldOwner => __sats::bsatn::to_vec(&r_clear_world_owner_reducer::RClearWorldOwnerArgs {
+                }),
+Reducer::REnableHostedIdentity => __sats::bsatn::to_vec(&r_enable_hosted_identity_reducer::REnableHostedIdentityArgs {
                 }),
 Reducer::RExportManifest{
                 bundle_id,
@@ -2934,7 +2964,9 @@ Reducer::RReassignSeat{
 }             => __sats::bsatn::to_vec(&r_remove_identity_role_rule_reducer::RRemoveIdentityRoleRuleArgs {
                 rule_id: rule_id.clone(),
 }),
-            Reducer::RReturnNpcControl{
+            Reducer::RResetWorld => __sats::bsatn::to_vec(&r_reset_world_reducer::RResetWorldArgs {
+                }),
+Reducer::RReturnNpcControl{
                 actor_id,
                 expected_generation,
                 world_instance_id,
@@ -3013,6 +3045,13 @@ Reducer::RReassignSeat{
                 extent_kind_ref: extent_kind_ref.clone(),
                 extent_ref: extent_ref.clone(),
 }),
+            Reducer::RSetWorldOwner{
+                issuer,
+                subject,
+}             => __sats::bsatn::to_vec(&r_set_world_owner_reducer::RSetWorldOwnerArgs {
+                issuer: issuer.clone(),
+                subject: subject.clone(),
+}),
             Reducer::RTakeNpcControl{
                 presence_actor_id,
                 actor_id,
@@ -3032,6 +3071,13 @@ Reducer::RReassignSeat{
                 audience,
 }             => __sats::bsatn::to_vec(&r_trust_identity_audience_reducer::RTrustIdentityAudienceArgs {
                 audience: audience.clone(),
+}),
+            Reducer::RTrustIdentityAudienceForClient{
+                audience,
+                client_id,
+}             => __sats::bsatn::to_vec(&r_trust_identity_audience_for_client_reducer::RTrustIdentityAudienceForClientArgs {
+                audience: audience.clone(),
+                client_id: client_id.clone(),
 }),
             Reducer::RTrustIdentityIssuer{
                 issuer,
@@ -3437,6 +3483,7 @@ pub struct DbUpdate {
     validation_finding: __sdk::TableUpdate<ValidationFinding>,
     world_event: __sdk::TableUpdate<WorldEvent>,
     world_identity_policy: __sdk::TableUpdate<WorldIdentityPolicy>,
+    world_owner: __sdk::TableUpdate<WorldOwner>,
     world_tick_timer: __sdk::TableUpdate<WorldTickTimer>,
     world_time: __sdk::TableUpdate<WorldTime>,
 }
@@ -4169,6 +4216,9 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
                 "world_identity_policy" => db_update.world_identity_policy.append(
                     world_identity_policy_table::parse_table_update(table_update)?,
                 ),
+                "world_owner" => db_update
+                    .world_owner
+                    .append(world_owner_table::parse_table_update(table_update)?),
                 "world_tick_timer" => db_update
                     .world_tick_timer
                     .append(world_tick_timer_table::parse_table_update(table_update)?),
@@ -5133,6 +5183,8 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.turn_state = cache.apply_diff_to_table::<TurnState>("turn_state", &self.turn_state);
         diff.world_event =
             cache.apply_diff_to_table::<WorldEvent>("world_event", &self.world_event);
+        diff.world_owner =
+            cache.apply_diff_to_table::<WorldOwner>("world_owner", &self.world_owner);
 
         diff
     }
@@ -5799,6 +5851,9 @@ impl __sdk::DbUpdate for DbUpdate {
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "world_identity_policy" => db_update
                     .world_identity_policy
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "world_owner" => db_update
+                    .world_owner
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "world_tick_timer" => db_update
                     .world_tick_timer
@@ -6479,6 +6534,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "world_identity_policy" => db_update
                     .world_identity_policy
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "world_owner" => db_update
+                    .world_owner
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "world_tick_timer" => db_update
                     .world_tick_timer
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
@@ -6725,6 +6783,7 @@ pub struct AppliedDiff<'r> {
     validation_finding: __sdk::TableAppliedDiff<'r, ValidationFinding>,
     world_event: __sdk::TableAppliedDiff<'r, WorldEvent>,
     world_identity_policy: __sdk::TableAppliedDiff<'r, WorldIdentityPolicy>,
+    world_owner: __sdk::TableAppliedDiff<'r, WorldOwner>,
     world_tick_timer: __sdk::TableAppliedDiff<'r, WorldTickTimer>,
     world_time: __sdk::TableAppliedDiff<'r, WorldTime>,
     __unused: std::marker::PhantomData<&'r ()>,
@@ -7764,6 +7823,7 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.world_identity_policy,
             event,
         );
+        callbacks.invoke_table_row_callbacks::<WorldOwner>("world_owner", &self.world_owner, event);
         callbacks.invoke_table_row_callbacks::<WorldTickTimer>(
             "world_tick_timer",
             &self.world_tick_timer,
@@ -8650,6 +8710,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         validation_finding_table::register_table(client_cache);
         world_event_table::register_table(client_cache);
         world_identity_policy_table::register_table(client_cache);
+        world_owner_table::register_table(client_cache);
         world_tick_timer_table::register_table(client_cache);
         world_time_table::register_table(client_cache);
     }
@@ -8874,6 +8935,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "validation_finding",
         "world_event",
         "world_identity_policy",
+        "world_owner",
         "world_tick_timer",
         "world_time",
     ];
