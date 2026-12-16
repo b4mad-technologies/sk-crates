@@ -76,6 +76,7 @@ const RULES: &[Rule] = &[
         diags.extend(validate_manifest_metadata(&manifest.metadata));
     }),
     Rule::Manifest(validate_condition_authoring),
+    Rule::Manifest(super::validate_outcome_templates),
     Rule::Manifest(validate_item_dsl_sources),
     Rule::Manifest(equipped_numeric::validate),
     Rule::Context(|ctx, diags| {

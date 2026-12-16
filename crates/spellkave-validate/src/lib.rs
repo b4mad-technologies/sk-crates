@@ -2051,6 +2051,24 @@ fn validate_item_dsl_sources(manifest: &Manifest, diags: &mut Vec<Diagnostic>) {
     }
 }
 
+fn validate_outcome_templates(manifest: &Manifest, diags: &mut Vec<Diagnostic>) {
+    let macros = dsl_macros::dsl_macro_compiler_definitions(manifest);
+    for row in &manifest.outcome_templates {
+        // Match apply: blank source uses the outcome_bool compatibility carrier.
+        if row.outcome_expression_source.trim().is_empty() {
+            continue;
+        }
+        validate_outcome_source(
+            &row.outcome_expression_source,
+            "outcome_templates.outcome_expression_source",
+            "outcome_template",
+            &row.outcome_template_id,
+            &macros,
+            diags,
+        );
+    }
+}
+
 fn validate_outcome_source(
     source: &str,
     path: &str,
