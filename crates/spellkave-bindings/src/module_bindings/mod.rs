@@ -344,6 +344,8 @@ pub mod grant_inventory_table;
 pub mod grant_inventory_type;
 pub mod grant_snapshot_type;
 pub mod hand_over_context_type;
+pub mod hosted_organization_table;
+pub mod hosted_organization_type;
 pub mod hosted_service_identity_table;
 pub mod hosted_service_identity_type;
 pub mod id_allocation_counter_table;
@@ -584,6 +586,7 @@ pub mod r_sense_reducer;
 pub mod r_session_close_reducer;
 pub mod r_session_move_reducer;
 pub mod r_session_open_reducer;
+pub mod r_set_hosted_organization_reducer;
 pub mod r_set_identity_role_rule_reducer;
 pub mod r_set_world_owner_reducer;
 pub mod r_take_npc_control_reducer;
@@ -1046,6 +1049,8 @@ pub use grant_inventory_table::*;
 pub use grant_inventory_type::GrantInventory;
 pub use grant_snapshot_type::GrantSnapshot;
 pub use hand_over_context_type::HandOverContext;
+pub use hosted_organization_table::*;
+pub use hosted_organization_type::HostedOrganization;
 pub use hosted_service_identity_table::*;
 pub use hosted_service_identity_type::HostedServiceIdentity;
 pub use id_allocation_counter_table::*;
@@ -1286,6 +1291,7 @@ pub use r_sense_reducer::r_sense;
 pub use r_session_close_reducer::r_session_close;
 pub use r_session_move_reducer::r_session_move;
 pub use r_session_open_reducer::r_session_open;
+pub use r_set_hosted_organization_reducer::r_set_hosted_organization;
 pub use r_set_identity_role_rule_reducer::r_set_identity_role_rule;
 pub use r_set_world_owner_reducer::r_set_world_owner;
 pub use r_take_npc_control_reducer::r_take_npc_control;
@@ -1890,6 +1896,11 @@ pub enum Reducer {
         grid_extent_json: String,
         driver_tokens: Vec<DriverToken>,
     },
+    RSetHostedOrganization {
+        issuer: String,
+        organization_id: String,
+        machine_audience: String,
+    },
     RSetIdentityRoleRule {
         rule_id: String,
         issuer: String,
@@ -2121,6 +2132,7 @@ impl __sdk::Reducer for Reducer {
             Reducer::RSessionClose { .. } => "r_session_close",
             Reducer::RSessionMove { .. } => "r_session_move",
             Reducer::RSessionOpen { .. } => "r_session_open",
+            Reducer::RSetHostedOrganization { .. } => "r_set_hosted_organization",
             Reducer::RSetIdentityRoleRule { .. } => "r_set_identity_role_rule",
             Reducer::RSetWorldOwner { .. } => "r_set_world_owner",
             Reducer::RTakeNpcControl { .. } => "r_take_npc_control",
@@ -3028,6 +3040,15 @@ Reducer::RReturnNpcControl{
                 grid_extent_json: grid_extent_json.clone(),
                 driver_tokens: driver_tokens.clone(),
 }),
+            Reducer::RSetHostedOrganization{
+                issuer,
+                organization_id,
+                machine_audience,
+}             => __sats::bsatn::to_vec(&r_set_hosted_organization_reducer::RSetHostedOrganizationArgs {
+                issuer: issuer.clone(),
+                organization_id: organization_id.clone(),
+                machine_audience: machine_audience.clone(),
+}),
             Reducer::RSetIdentityRoleRule{
                 rule_id,
                 issuer,
@@ -3366,6 +3387,7 @@ pub struct DbUpdate {
     event_turn_start: __sdk::TableUpdate<EventTurnStartObservation>,
     extent_kind_definition: __sdk::TableUpdate<ExtentKindDefinition>,
     grant_inventory: __sdk::TableUpdate<GrantInventory>,
+    hosted_organization: __sdk::TableUpdate<HostedOrganization>,
     hosted_service_identity: __sdk::TableUpdate<HostedServiceIdentity>,
     id_allocation_counter: __sdk::TableUpdate<IdAllocationCounter>,
     identity_gate_reject: __sdk::TableUpdate<IdentityGateReject>,
@@ -3843,6 +3865,9 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(grant_inventory_table::parse_table_update(table_update)?),
+                "hosted_organization" => db_update
+                    .hosted_organization
+                    .append(hosted_organization_table::parse_table_update(table_update)?),
                 "hosted_service_identity" => db_update.hosted_service_identity.append(
                     hosted_service_identity_table::parse_table_update(table_update)?,
                 ),
@@ -4479,6 +4504,12 @@ impl __sdk::DbUpdate for DbUpdate {
                 &self.extent_kind_definition,
             )
             .with_updates_by_pk(|row| &row.kind_id);
+        diff.hosted_organization = cache
+            .apply_diff_to_table::<HostedOrganization>(
+                "hosted_organization",
+                &self.hosted_organization,
+            )
+            .with_updates_by_pk(|row| &row.id);
         diff.id_allocation_counter = cache
             .apply_diff_to_table::<IdAllocationCounter>(
                 "id_allocation_counter",
@@ -5501,6 +5532,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "hosted_organization" => db_update
+                    .hosted_organization
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "hosted_service_identity" => db_update
                     .hosted_service_identity
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
@@ -6183,6 +6217,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "grant_inventory" => db_update
                     .grant_inventory
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "hosted_organization" => db_update
+                    .hosted_organization
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "hosted_service_identity" => db_update
                     .hosted_service_identity
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
@@ -6666,6 +6703,7 @@ pub struct AppliedDiff<'r> {
     event_turn_start: __sdk::TableAppliedDiff<'r, EventTurnStartObservation>,
     extent_kind_definition: __sdk::TableAppliedDiff<'r, ExtentKindDefinition>,
     grant_inventory: __sdk::TableAppliedDiff<'r, GrantInventory>,
+    hosted_organization: __sdk::TableAppliedDiff<'r, HostedOrganization>,
     hosted_service_identity: __sdk::TableAppliedDiff<'r, HostedServiceIdentity>,
     id_allocation_counter: __sdk::TableAppliedDiff<'r, IdAllocationCounter>,
     identity_gate_reject: __sdk::TableAppliedDiff<'r, IdentityGateReject>,
@@ -7284,6 +7322,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
         callbacks.invoke_table_row_callbacks::<GrantInventory>(
             "grant_inventory",
             &self.grant_inventory,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<HostedOrganization>(
+            "hosted_organization",
+            &self.hosted_organization,
             event,
         );
         callbacks.invoke_table_row_callbacks::<HostedServiceIdentity>(
@@ -8593,6 +8636,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         event_turn_start_table::register_table(client_cache);
         extent_kind_definition_table::register_table(client_cache);
         grant_inventory_table::register_table(client_cache);
+        hosted_organization_table::register_table(client_cache);
         hosted_service_identity_table::register_table(client_cache);
         id_allocation_counter_table::register_table(client_cache);
         identity_gate_reject_table::register_table(client_cache);
@@ -8818,6 +8862,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "event_turn_start",
         "extent_kind_definition",
         "grant_inventory",
+        "hosted_organization",
         "hosted_service_identity",
         "id_allocation_counter",
         "identity_gate_reject",

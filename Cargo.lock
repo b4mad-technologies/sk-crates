@@ -451,7 +451,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "spellkave-authoring"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -462,7 +462,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-authoring-wasm"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "serde_json",
  "spellkave-authoring",
@@ -473,7 +473,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-dsl"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -482,7 +482,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-format"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -492,7 +492,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-schema"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "schemars",
  "semver",
@@ -505,7 +505,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-validate"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "h3o",
  "serde",
@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "spellkave-validate-wasm"
-version = "4.5.0"
+version = "4.6.0"
 dependencies = [
  "serde",
  "serde_json",
